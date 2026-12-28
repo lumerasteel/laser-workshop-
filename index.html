@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;sha256-9wH61RRY+MsQakuqiuFOhcG2040GrTOpoAAV0LwA/hI=&#x27; &#x27;sha256-OdmGArC77uLlae4SHqwT6ohMOjpZQWducidvQrG+7Zc=&#x27; &#x27;sha256-WwyqADWsDaiayaiAYJ3JDDTDW9qWRnGLo7pILw39gKM=&#x27; &#x27;sha256-dgH49xgMt1kLc/cw3vljFwptQTGjGEAq9T1nb3/Oruo=&#x27; &#x27;sha256-xE2ipjx9MIUTWWQrecjPJMuq9RWq1NgSaH9WEHcnTVE=&#x27; https://accounts.google.com/gsi/client; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://accounts.google.com/gsi/style; img-src &#x27;self&#x27; data: blob:; font-src &#x27;self&#x27; data:; media-src &#x27;self&#x27; data: blob:; connect-src &#x27;self&#x27; https://accounts.google.com https://www.googleapis.com https://oauth2.googleapis.com; frame-src data: https://accounts.google.com; worker-src &#x27;self&#x27;; manifest-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;sha256-9wH61RRY+MsQakuqiuFOhcG2040GrTOpoAAV0LwA/hI=&#x27; &#x27;sha256-OdmGArC77uLlae4SHqwT6ohMOjpZQWducidvQrG+7Zc=&#x27; &#x27;sha256-WwyqADWsDaiayaiAYJ3JDDTDW9qWRnGLo7pILw39gKM=&#x27; &#x27;sha256-fllcgwwhnaKldtOaBXkq5oTfcNZGNj4SNZ3oTpfImRo=&#x27; &#x27;sha256-xE2ipjx9MIUTWWQrecjPJMuq9RWq1NgSaH9WEHcnTVE=&#x27; https://accounts.google.com/gsi/client; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://accounts.google.com/gsi/style; img-src &#x27;self&#x27; data: blob:; font-src &#x27;self&#x27; data:; media-src &#x27;self&#x27; data: blob:; connect-src &#x27;self&#x27; https://accounts.google.com https://www.googleapis.com https://oauth2.googleapis.com; frame-src data: https://accounts.google.com; worker-src &#x27;self&#x27;; manifest-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
 <meta name="author" content="فرشاد شهرت">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>حساب‌داری لومرا استیل</title>
@@ -12604,7 +12604,7 @@ document.addEventListener('click', e=>{
 /* ===== دفتر فروش روزانه (دفترچهٔ سریع برای فروش‌هایی که فاکتور ندارند) =====
    هر ردیف: نوع (فروش، وصول طلب، واریز نقد به حساب، تسویهٔ کارت‌خوان)، مبلغ، روش دریافت (نقد، کارت‌خوان، حواله)، مقدار دریافتی (کمتر از مبلغ = نسیه)،
    مشتری (اختیاری)، یادداشت آزاد. برنامه از یادداشت «برچسب نوع»، وزن و قول سررسید را درمی‌آورد.
-   حساب‌ها جدا می‌شوند: فروش، دریافتی به تفکیک روش، نسیه، صندوق، کارت‌خوان (با کسر درصدی هنگام کشیدن و واریز ۲۴ ساعته)، ورودی به حساب بانکی.
+   حساب‌ها جدا می‌شوند: فروش، دریافتی به تفکیک روش، نسیه، صندوق، کارت‌خوان (با کارمزد و مالیاتِ جدا هنگام کشیدن و واریز ۲۴ ساعته)، ورودی به حساب بانکی.
    اتصال به فاکتور: اگر برای فروشی دفتری بعداً فاکتور صادر شود (مبلغ برابر، تاریخ نزدیک، مشتری سازگار)، خودکار یکی می‌شود و فقط یک بار در درآمد گزارش می‌آید؛
    موارد مبهم به‌صورت «پیشنهاد اتصال» می‌مانند. فروش‌های بدون فاکتور به گزارش مالی (reportData) وصل است. همهٔ تحلیل‌ها «برآورد»اند. */
 let daybook = loadJSON(STORE_KEYS.daybook, []); // [{id,date,ts,kind,amount,method,paid,customer,note,tags,kg,dueDate,fee,feePct,invoiceId,linkState}]
@@ -12612,7 +12612,7 @@ const DB_KINDS={sale:'فروش', collect:'وصول طلب', deposit:'واریز 
 const DB_METHODS={cash:'نقد', card:'کارت‌خوان', transfer:'حواله/واریزی'};
 const DB_TAGS=[['ورق',/ورق|شیت/],['خم',/خم/],['برش لیزر',/لیزر|برش/],['پروفیل',/پروفیل|قوطی|نبشی|ناودانی|تیرآهن|میلگرد|لوله/],['جوش',/جوش/],['رنگ',/رنگ/],['آبکاری',/آبکاری/],['نورد',/نورد/],['مونتاژ',/مونتاژ/],['طراحی',/طراحی|نقشه/],['حمل',/حمل|کرایه|باربری/]];
 function dbNorm(t){ return toLatinDigits(String(t||'')).replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\u200c\u200f\u200e]/g,' ').replace(/\s+/g,' ').trim(); }
-function dbCfg(){ const c=brandInfo.daybook||{}; return {openingCash:Math.round(+c.openingCash||0), cardFeePct:Math.min(20,Math.max(0,+c.cardFeePct||0)), marginPct:Math.min(100,Math.max(0,+c.marginPct||0)), closings:Array.isArray(c.closings)?c.closings:[]}; }
+function dbCfg(){ const c=brandInfo.daybook||{}; return {openingCash:Math.round(+c.openingCash||0), cardFeePct:Math.min(20,Math.max(0,+c.cardFeePct||0)), cardTaxPct:Math.min(20,Math.max(0,+c.cardTaxPct||0)), marginPct:Math.min(100,Math.max(0,+c.marginPct||0)), closings:Array.isArray(c.closings)?c.closings:[]}; }
 function dbCfgSet(patch){ brandInfo.daybook=Object.assign({},brandInfo.daybook,patch); saveJSON(STORE_KEYS.brandInfo, brandInfo); }
 function dbSave(){ saveJSON(STORE_KEYS.daybook, daybook); }
 function dbAnalyze(note, dateISO){
@@ -12638,9 +12638,13 @@ function dbBuild(e, old){
   const note=String(e.note||'').trim().slice(0,300), customer=String(e.customer||'').trim().slice(0,60);
   const a=(kind==='sale'||kind==='collect')?dbAnalyze(note,date):{tags:[],kg:0,dueDate:''};
   const pct=dbCfg().cardFeePct, recv=method==='card'?(kind==='sale'?paid:(kind==='collect'?amount:0)):0;
+  // نرخِ ردیف قبلی حفظ می‌شود، مگر مبلغ کارتی عوض شده باشد
+  const oldRecv=old&&old.method==='card'?(old.kind==='sale'?old.paid:(old.kind==='collect'?old.amount:0)):0;
+  let cut={fee:Math.round(recv*pct/100), feePct:recv>0?pct:0, tax:Math.round(recv*dbCfg().cardTaxPct/100), taxPct:recv>0?dbCfg().cardTaxPct:0};
+  if(recv>0&&recv===oldRecv) cut={fee:old.fee||0, feePct:old.feePct||0, tax:old.tax||0, taxPct:old.taxPct||0};
   const same=old && old.amount===amount && dbNorm(old.customer)===dbNorm(customer) && old.kind===kind;
   return {ok:true, entry:{id:old?old.id:nid(), date, ts:old?old.ts:Date.now(), kind, amount, method, paid, customer, note, tags:a.tags, kg:a.kg,
-    dueDate:(kind==='sale'&&paid<amount)?(e.dueDate||a.dueDate):'', fee:Math.round(recv*pct/100), feePct:recv>0?pct:0, invoiceId:same?(old.invoiceId||''):'', linkState:same?(old.linkState||''):''}};
+    dueDate:(kind==='sale'&&paid<amount)?(e.dueDate||a.dueDate):'', ...cut, invoiceId:same?(old.invoiceId||''):'', linkState:same?(old.linkState||''):''}};
 }
 function dbAdd(e){ const r=dbBuild(e); if(!r.ok) return r; daybook=[...daybook, r.entry]; dbAutoLink(); dbSave(); return r; }
 function dbUpdate(id,e){ const i=daybook.findIndex(x=>x.id===id); if(i<0) return {ok:false, err:'ردیف پیدا نشد'}; const r=dbBuild(e,daybook[i]); if(!r.ok) return r; daybook=daybook.map((x,j)=>j===i?r.entry:x); dbAutoLink(); dbSave(); return r; }
@@ -12673,8 +12677,8 @@ const _sjDb=saveJSON; saveJSON=function(key){ const r=_sjDb.apply(this,arguments
 const dbKey=n=>dbNorm(n)||'بدون نام';
 // خلاصهٔ یک روز
 function dbDay(date){
-  const r={date, sales:0, credit:0, cash:0, card:0, transfer:0, deposits:0, settles:0, fees:0, count:0, byTag:{}};
-  daybook.filter(x=>x.date===date).forEach(x=>{ r.count++; r.fees+=(x.fee||0);
+  const r={date, sales:0, credit:0, cash:0, card:0, transfer:0, deposits:0, settles:0, fees:0, tax:0, count:0, byTag:{}};
+  daybook.filter(x=>x.date===date).forEach(x=>{ r.count++; r.fees+=(x.fee||0); r.tax+=(x.tax||0);
     if(x.kind==='sale'){ r.sales+=x.amount; r.credit+=x.amount-x.paid; if(x.paid>0) r[x.method]+=x.paid; const tg=x.tags&&x.tags.length?x.tags:['متفرقه']; tg.forEach(t=>{ r.byTag[t]=(r.byTag[t]||0)+x.amount/tg.length; }); }
     else if(x.kind==='collect'){ r[x.method]+=x.amount; } else if(x.kind==='deposit') r.deposits+=x.amount; else if(x.kind==='settle') r.settles+=x.amount; });
   Object.keys(r.byTag).forEach(k=>{ r.byTag[k]=Math.round(r.byTag[k]); }); r.received=r.cash+r.card+r.transfer; return r;
@@ -12682,15 +12686,16 @@ function dbDay(date){
 function dbCashAt(date){ const c=dbCfg(); let v=c.openingCash; daybook.forEach(x=>{ if(x.date>date) return; if(x.kind==='sale'&&x.method==='cash') v+=x.paid; else if(x.kind==='collect'&&x.method==='cash') v+=x.amount; else if(x.kind==='deposit') v-=x.amount; }); return v; }
 // وضعیت کل: صندوق، کارت‌خوان، حساب بانکی، طلب‌ها
 function dbPosition(today){
-  const t=today||todayStr(), p={cashIn:0, cardIn:0, transferIn:0, deposits:0, settles:0, cardFees:0, opening:dbCfg().openingCash, receivables:[], receivableTotal:0, overdue:0};
+  const t=today||todayStr(), p={cashIn:0, cardIn:0, transferIn:0, deposits:0, settles:0, cardFees:0, cardTax:0, taxByYear:{}, opening:dbCfg().openingCash, receivables:[], receivableTotal:0, overdue:0};
   const cust={}; let cardUntilYesterday=0;
   daybook.forEach(x=>{
-    if(x.kind==='sale'){ if(x.paid>0) p[x.method+'In']+=x.paid; if(x.method==='card'&&x.paid>0&&x.date<t) cardUntilYesterday+=x.paid-(x.fee||0);
+    if(x.kind==='sale'){ if(x.paid>0) p[x.method+'In']+=x.paid; if(x.method==='card'&&x.paid>0&&x.date<t) cardUntilYesterday+=x.paid-(x.fee||0)-(x.tax||0);
       if(x.paid<x.amount){ const c=(cust[dbKey(x.customer)]=cust[dbKey(x.customer)]||{name:x.customer||'بدون نام', credit:0, collected:0, due:'', notes:[]}); c.credit+=x.amount-x.paid; if(x.dueDate&&(!c.due||x.dueDate<c.due)) c.due=x.dueDate; if(x.note) c.notes.push(x.note); } }
-    else if(x.kind==='collect'){ p[x.method+'In']+=x.amount; if(x.method==='card'&&x.date<t) cardUntilYesterday+=x.amount-(x.fee||0); const c=(cust[dbKey(x.customer)]=cust[dbKey(x.customer)]||{name:x.customer||'بدون نام', credit:0, collected:0, due:'', notes:[]}); c.collected+=x.amount; }
+    else if(x.kind==='collect'){ p[x.method+'In']+=x.amount; if(x.method==='card'&&x.date<t) cardUntilYesterday+=x.amount-(x.fee||0)-(x.tax||0); const c=(cust[dbKey(x.customer)]=cust[dbKey(x.customer)]||{name:x.customer||'بدون نام', credit:0, collected:0, due:'', notes:[]}); c.collected+=x.amount; }
     else if(x.kind==='deposit') p.deposits+=x.amount; else if(x.kind==='settle') p.settles+=x.amount;
-    p.cardFees+=(x.fee||0); });
-  p.cashInHand=p.opening+p.cashIn-p.deposits; p.cardPending=p.cardIn-p.cardFees-p.settles; p.bankIn=p.transferIn+p.deposits+p.settles;
+    p.cardFees+=(x.fee||0);
+    if(x.tax){ p.cardTax+=x.tax; const y=toLatinDigits(jalaliStr(x.date)).slice(0,4); p.taxByYear[y]=(p.taxByYear[y]||0)+x.tax; } });
+  p.cashInHand=p.opening+p.cashIn-p.deposits; p.cardPending=p.cardIn-p.cardFees-p.cardTax-p.settles; p.bankIn=p.transferIn+p.deposits+p.settles;
   p.cardLate=Math.max(0,cardUntilYesterday-p.settles); // کارت‌خوانِ قبل از امروز که تا ۲۴ ساعت باید واریز می‌شد
   Object.values(cust).forEach(c=>{ c.balance=c.credit-c.collected; if(c.balance>0){ c.overdue=!!c.due&&c.due<t; p.receivables.push(c); p.receivableTotal+=c.balance; if(c.overdue) p.overdue++; } });
   p.receivables.sort((a,b)=>b.balance-a.balance); return p;
@@ -12698,8 +12703,8 @@ function dbPosition(today){
 function dbPeriodTags(fromISO,toISO){ const by={}; daybook.forEach(x=>{ if(x.kind!=='sale'||x.date<fromISO||x.date>toISO) return; const tg=x.tags&&x.tags.length?x.tags:['متفرقه']; tg.forEach(t=>{ by[t]=(by[t]||0)+x.amount/tg.length; }); }); Object.keys(by).forEach(k=>{ by[k]=Math.round(by[k]); }); return by; }
 // فروش بدون فاکتور در یک بازه (برای گزارش مالی): فروش‌های متصل به فاکتور فقط یک بار (از فاکتور) شمرده می‌شوند
 function dbRevenueInRange(from,to){
-  const r={revenue:0,count:0,merged:0,credit:0,received:0,fees:0};
-  daybook.forEach(x=>{ if(x.date<from||x.date>to) return; r.fees+=(x.fee||0);
+  const r={revenue:0,count:0,merged:0,credit:0,received:0,fees:0,tax:0};
+  daybook.forEach(x=>{ if(x.date<from||x.date>to) return; r.fees+=(x.fee||0); r.tax+=(x.tax||0);
     if(x.kind==='sale'){ r.received+=x.paid; if(dbIsLinked(x)) r.merged++; else { r.revenue+=x.amount; r.count++; r.credit+=x.amount-x.paid; } } else if(x.kind==='collect') r.received+=x.amount; });
   r.profit=Math.round(r.revenue*dbCfg().marginPct/100)-r.fees; return r;
 }
@@ -12707,11 +12712,11 @@ const _rdDb=reportData;
 reportData=function(period){ const d=_rdDb.apply(this,arguments); if(!d) return d; const x=dbRevenueInRange(d.start,d.end);
   d.daybook=x; d.daybookRevenue=x.revenue; d.total+=x.revenue; d.grossProfit+=x.profit; if(typeof d.netProfit==='number') d.netProfit+=x.profit; return d; };
 function dbReportCardHTML(){
-  const d=reportData(reportPeriod), x=d.daybook, c=dbCfg(); if(!(x.count||x.merged||x.fees)) return '';
+  const d=reportData(reportPeriod), x=d.daybook, c=dbCfg(); if(!(x.count||x.merged||x.fees||x.tax)) return '';
   const row=(a,b)=>`<div class="row-flex" style="justify-content:space-between;font-size:13px;border-top:1px solid var(--c-line,#E4E5E8);padding:5px 0"><span>${a}</span><span>${b}</span></div>`;
   return `<div class="card" style="margin-top:10px"><div class="card-title"><span>فروش بدون فاکتور (دفتر فروش)</span><span class="badge-activity">برآورد</span></div>
-    ${row('فروش (${stFa(x.count)} ردیف) — در «فروش بدون مالیات» بالا آمده'.replace('${stFa(x.count)}',stFa(x.count)),fmt(x.revenue))}${row('ردیف‌های یکی‌شده با فاکتور (دوباره شمرده نشد)',stFa(x.merged))}${row('نسیه (دریافت‌نشده)',fmt(x.credit))}${row('کسر کارت‌خوان (هزینه)',fmt(x.fees))}
-    <div class="muted" style="font-size:12px;margin-top:6px;line-height:1.8">سود فروش‌های بدون فاکتور ${c.marginPct>0?'با حاشیهٔ ثابت '+stFa(c.marginPct)+'٪ برآورد شده':'محاسبه نشده (حاشیهٔ سود در صفحهٔ دفتر قابل تنظیم است)'}؛ کسر کارت‌خوان همیشه از سود کم می‌شود.</div></div>`;
+    ${row('فروش (${stFa(x.count)} ردیف) — در «فروش بدون مالیات» بالا آمده'.replace('${stFa(x.count)}',stFa(x.count)),fmt(x.revenue))}${row('ردیف‌های یکی‌شده با فاکتور (دوباره شمرده نشد)',stFa(x.merged))}${row('نسیه (دریافت‌نشده)',fmt(x.credit))}${row('کارمزد کارت‌خوان، دفتر و فاکتور (هزینه)',fmt(x.fees))}${row('مالیات کسرشده از کارت‌خوان (پیش‌پرداخت، هزینه نیست)',fmt(x.tax))}
+    <div class="muted" style="font-size:12px;margin-top:6px;line-height:1.8">سود فروش‌های بدون فاکتور ${c.marginPct>0?'با حاشیهٔ ثابت '+stFa(c.marginPct)+'٪ برآورد شده':'محاسبه نشده (حاشیهٔ سود در صفحهٔ دفتر قابل تنظیم است)'}؛ فقط کارمزد از سود کم می‌شود.</div></div>`;
 }
 const _rmrDb=renderManagementReport; renderManagementReport=function(){ return _rmrDb()+dbReportCardHTML(); };
 // یادآور: طلب نسیهٔ دفتر با قول سررسید
@@ -12743,12 +12748,12 @@ function renderDaybookView(){
     <input id="dbfNote" placeholder="یادداشت" value="${ed?escapeAttr(ed.note):''}" style="margin-top:6px"><div class="row-flex" style="gap:6px;margin-top:8px"><button id="dbfSave" type="button" class="btn btn-red" style="flex:2">${ed?'ذخیرهٔ ویرایش':'ثبت در دفتر'}</button>${ed?'<button id="dbfCancel" type="button" class="btn btn-outline" style="flex:1">انصراف</button>':''}</div></div>
   ${sug.length?`<div class="card" style="margin-top:10px"><div class="card-title"><span>پیشنهاد اتصال به فاکتور</span></div>${sug.map(s=>`<div style="border-top:1px solid var(--c-line,#E4E5E8);padding:6px 0;font-size:13px"><div>${fmt(s.entry.amount)} · ${jalaliStr(s.entry.date)}${s.entry.customer?' · '+escapeAttr(s.entry.customer):''}</div>${s.cands.map(k=>`<div class="row-flex" style="justify-content:space-between;align-items:center;margin-top:4px"><span class="small">فاکتور #${k.inv.number||'-'} — ${escapeAttr(k.inv.customerName||'بدون نام')} · ${jalaliStr(k.inv.date)}</span><button type="button" class="btn btn-outline db-link" data-e="${s.entry.id}" data-i="${k.inv.id}" style="font-size:12px">همان است</button></div>`).join('')}</div>`).join('')}</div>`:''}
   <div class="card" style="margin-top:10px"><div class="card-title"><span>${jalaliStr(d)}${d===t?' (امروز)':''}</span>${renderJalaliDateInput('dbViewDate',d,'width:130px')}</div>
-    ${cell('فروش',fmt(day.sales))}${cell('دریافتی نقد',fmt(day.cash))}${cell('دریافتی کارت‌خوان',fmt(day.card))}${cell('دریافتی حواله',fmt(day.transfer))}${cell('نسیه (دریافت‌نشده)',fmt(day.credit))}${cell('کسر کارت‌خوان',fmt(day.fees))}${cell('واریز نقد به حساب',fmt(day.deposits))}${cell('تسویهٔ کارت‌خوان',fmt(day.settles))}
+    ${cell('فروش',fmt(day.sales))}${cell('دریافتی نقد',fmt(day.cash))}${cell('دریافتی کارت‌خوان',fmt(day.card))}${cell('دریافتی حواله',fmt(day.transfer))}${cell('نسیه (دریافت‌نشده)',fmt(day.credit))}${cell('کارمزد کارت‌خوان',fmt(day.fees))}${cell('مالیات کسرشده',fmt(day.tax))}${cell('واریز نقد به حساب',fmt(day.deposits))}${cell('تسویهٔ کارت‌خوان',fmt(day.settles))}
     ${rows.length?rows.map(x=>`<div class="row-flex" style="justify-content:space-between;align-items:center;border-top:1px solid var(--c-line,#E4E5E8);padding:6px 0;font-size:13px"><span><b>${DB_KINDS[x.kind]}</b> ${fmt(x.amount)}${x.kind==='sale'&&x.paid<x.amount?' (دریافتی '+fmt(x.paid)+')':''} · ${DB_METHODS[x.method]}${x.customer?' · '+escapeAttr(x.customer):''}${dbIsLinked(x)?' · <span style="color:#15803d">✓ متصل به فاکتور '+(((invoices.find(i=>i.id===x.invoiceId)||{}).number)||'')+'</span> <button type="button" class="btn btn-outline db-unlink" data-id="'+x.id+'" style="font-size:11px;padding:1px 6px">جداکردن</button>':''}${typeof dbStockBadge==='function'?dbStockBadge(x):''}${x.note?'<div class="small">'+escapeAttr(x.note)+(x.tags&&x.tags.length?' ‹'+x.tags.join('، ')+(x.kg>0?' · '+stFa(x.kg)+' کیلو':'')+(x.dueDate?' · قول: '+jalaliStr(x.dueDate):'')+'›':'')+'</div>':''}</span><span class="row-flex" style="gap:4px"><button type="button" class="btn btn-outline db-edit" data-id="${x.id}" style="font-size:12px">ویرایش</button><button type="button" class="btn btn-outline db-del" data-id="${x.id}" style="font-size:12px">حذف</button></span></div>`).join(''):'<div class="muted" style="font-size:13px;padding:6px 0">ثبتی برای این روز نیست.</div>'}</div>
   <div class="card" style="margin-top:10px"><div class="card-title"><span>وضعیت حساب‌ها (از ابتدای دفتر)</span></div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:6px"><input id="dbOpening" inputmode="numeric" value="${c.openingCash||''}" placeholder="موجودی اولیهٔ صندوق (تومان)"><input id="dbCfgFee" inputmode="decimal" value="${c.cardFeePct||''}" placeholder="کسر کارت‌خوان (درصد)"><input id="dbCfgMargin" inputmode="decimal" value="${c.marginPct||''}" placeholder="سود تقریبی فروش دفتر (درصد)"></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:6px"><input id="dbOpening" inputmode="numeric" value="${c.openingCash||''}" placeholder="موجودی اولیهٔ صندوق (تومان)"><input id="dbCfgFee" inputmode="decimal" value="${c.cardFeePct||''}" placeholder="کارمزد کارت‌خوان (درصد)" aria-label="کارمزد کارت‌خوان (درصد)"><input id="dbCfgTax" inputmode="decimal" value="${c.cardTaxPct||''}" placeholder="مالیات کسرشده (درصد)" aria-label="مالیات کسرشده (درصد)"><input id="dbCfgMargin" inputmode="decimal" value="${c.marginPct||''}" placeholder="سود تقریبی فروش دفتر (درصد)"></div>
     <button id="dbCfgSave" type="button" class="btn btn-outline" style="width:100%;margin-top:6px;font-size:12px">ذخیرهٔ تنظیمات دفتر</button>
-    ${cell('موجودی نقد صندوق (اولیه + نقد دریافتی − واریز به حساب)','<b>'+fmt(p.cashInHand)+'</b>')}${cell('کارت‌خوان تسویه‌نشده (کارت دریافتی − کسر − تسویه)',fmt(p.cardPending))}${p.cardLate>0?cell('<span style="color:#b91c1c">⚠ واریز نشدهٔ بیش از ۲۴ ساعت</span>',fmt(p.cardLate)):''}${cell('کل کسر کارت‌خوان',fmt(p.cardFees))}${cell('ورودی به حساب بانکی (حواله + واریز نقد + تسویه کارت)',fmt(p.bankIn))}${cell('جمع طلب‌ها (نسیه)','<b>'+fmt(p.receivableTotal)+'</b>')}
+    ${cell('موجودی نقد صندوق (اولیه + نقد دریافتی − واریز به حساب)','<b>'+fmt(p.cashInHand)+'</b>')}${cell('کارت‌خوان تسویه‌نشده (کارت دریافتی − کارمزد − مالیات − تسویه)',fmt(p.cardPending))}${p.cardLate>0?cell('<span style="color:#b91c1c">⚠ واریز نشدهٔ بیش از ۲۴ ساعت</span>',fmt(p.cardLate)):''}${cell('کل کارمزد کارت‌خوان',fmt(p.cardFees))}${Object.keys(p.taxByYear).sort().reverse().map(y=>cell('مالیات کسرشده در سال '+stFa(y),'<b>'+fmt(p.taxByYear[y])+'</b>')).join('')}${cell('ورودی به حساب بانکی (حواله + واریز نقد + تسویه کارت)',fmt(p.bankIn))}${cell('جمع طلب‌ها (نسیه)','<b>'+fmt(p.receivableTotal)+'</b>')}
     ${p.receivables.map(x=>cell(escapeAttr(x.name)+(x.due?' · قول '+jalaliStr(x.due):'')+(x.overdue?' <span style="color:#b91c1c">⚠ سررسیدگذشته</span>':''),fmt(x.balance))).join('')}</div>
   <div class="card" style="margin-top:10px"><div class="card-title"><span>بستن روز (شمارش صندوق)</span></div>
     <div class="row-flex" style="gap:6px;margin-top:6px"><input id="dbCount" inputmode="numeric" placeholder="نقد شمرده‌شدهٔ صندوق (${jalaliStr(d)})" style="flex:2"><button id="dbCloseBtn" type="button" class="btn btn-outline" style="flex:1;font-size:12px">ثبت شمارش</button></div>
@@ -12780,8 +12785,9 @@ document.addEventListener('click', e=>{
   const del=q('.db-del'); if(del){ if(dbEditId===del.dataset.id) dbEditId=''; dbDelete(del.dataset.id); render(); return; }
   const lk=q('.db-link'); if(lk){ dbLink(lk.dataset.e,lk.dataset.i); render(); return; }
   const ul=q('.db-unlink'); if(ul){ dbUnlink(ul.dataset.id); render(); return; }
-  if(q('#dbCfgSave')){ const v=id=>{ const s=String($(id).value||'').trim(); return s===''?0:svNum(s); }; const fee=v('dbCfgFee'), mg=v('dbCfgMargin');
-    if(!(fee>=0&&fee<=20)||!(mg>=0&&mg<=100)){ alert('کسر کارت‌خوان باید ۰ تا ۲۰٪ و حاشیهٔ سود ۰ تا ۱۰۰٪ باشد'); return; } dbCfgSet({openingCash:Math.round(v('dbOpening')), cardFeePct:fee, marginPct:mg}); render(); return; }
+  if(q('#dbCfgSave')){ const v=id=>{ const s=String($(id).value||'').trim(); return s===''?0:svNum(s); }; const fee=v('dbCfgFee'), mg=v('dbCfgMargin'), tx=v('dbCfgTax');
+    if(!(tx>=0&&tx<=20)){ alert('مالیات کسرشده باید ۰ تا ۲۰٪ باشد'); return; }
+    if(!(fee>=0&&fee<=20)||!(mg>=0&&mg<=100)){ alert('کارمزد کارت‌خوان باید ۰ تا ۲۰٪ و حاشیهٔ سود ۰ تا ۱۰۰٪ باشد'); return; } dbCfgSet({openingCash:Math.round(v('dbOpening')), cardFeePct:fee, cardTaxPct:tx, marginPct:mg}); render(); return; }
   if(q('#dbCloseBtn')){ const raw=String($('dbCount').value||'').trim(); if(raw===''){ alert('نقد شمرده‌شده را بنویس'); return; } const d=dbViewDate||todayStr(), counted=Math.round(svNum(raw)), exp=dbCashAt(d);
     const cl=dbCfg().closings.filter(x=>x.date!==d).concat([{date:d, counted, expected:exp, diff:counted-exp}]); dbCfgSet({closings:cl}); render(); }
 });
@@ -12863,6 +12869,46 @@ document.addEventListener('click', e=>{
   const c=q('.db-stk-clear'); if(c){ dbClearStock(c.dataset.id); render(); }
 });
 try{ dbStockSync(); }catch(e){ console.error(e); }
+/* کارمزد و مالیات کارت‌خوان برای پرداخت‌های کارتیِ فاکتور و پروندهٔ مشتری (از تاریخ ذخیرهٔ تنظیمات دفتر به بعد) */
+function dbStampCards(){
+  const c=dbCfg(), from=(brandInfo.daybook||{}).invFrom; if(!from||!(c.cardFeePct||c.cardTaxPct)) return {inv:false, tr:false};
+  const ch={inv:false, tr:false};
+  const stamp=(p,k)=>{ const amt=Math.round(svNum(String(p.amount||'')))||0; if(p.method!=='card'||amt<=0||!p.date||p.date<from||(p.cardCut&&p.cardCut.amt===amt)) return;
+    p.cardCut={amt, fee:Math.round(amt*c.cardFeePct/100), tax:Math.round(amt*c.cardTaxPct/100)}; ch[k]=true; };
+  invoices.forEach(i=>(i.payments||[]).forEach(p=>stamp(p,'inv')));
+  transactions.forEach(t=>{ if(t.type==='credit') stamp(t,'tr'); });
+  return ch;
+}
+// پرداختی که همان فروشِ کارتیِ وصل‌شده در دفتر است، دوباره شمرده نمی‌شود
+function dbExtCards(){
+  const out=[], add=(p,amt)=>{ const k=amt/p.cardCut.amt; out.push({date:p.date, amt, fee:Math.round(p.cardCut.fee*k), tax:Math.round(p.cardCut.tax*k)}); };
+  const ok=p=>p.method==='card'&&p.cardCut&&p.cardCut.amt>0;
+  invoices.forEach(i=>{ if(i.status!=='final'&&i.status!=='paid') return;
+    let covered=daybook.reduce((s,x)=>s+(x.kind==='sale'&&x.method==='card'&&x.invoiceId===i.id?x.paid:0),0);
+    (i.payments||[]).filter(ok).forEach(p=>{ const used=Math.min(covered,p.cardCut.amt); covered-=used; if(p.cardCut.amt>used) add(p,p.cardCut.amt-used); }); });
+  transactions.filter(t=>t.type==='credit'&&ok(t)).forEach(t=>add(t,t.cardCut.amt));
+  return out;
+}
+const _sjCard=saveJSON; saveJSON=function(key){
+  if(key===STORE_KEYS.invoices||key===STORE_KEYS.transactions){ try{ const ch=dbStampCards();
+    // فهرست دیگر هم اگر مهر خورده، ذخیره شود
+    if(ch.inv&&key!==STORE_KEYS.invoices) _sjCard(STORE_KEYS.invoices,invoices);
+    if(ch.tr&&key!==STORE_KEYS.transactions) _sjCard(STORE_KEYS.transactions,transactions); }catch(e){ console.error(e); } }
+  return _sjCard.apply(this,arguments); };
+const _cfgCard=dbCfgSet; dbCfgSet=function(patch){
+  if(('cardFeePct' in patch)&&!(brandInfo.daybook||{}).invFrom) patch=Object.assign({invFrom:todayStr()},patch);
+  _cfgCard(patch); if('cardFeePct' in patch){ const ch=dbStampCards(); if(ch.inv) saveJSON(STORE_KEYS.invoices,invoices); if(ch.tr) saveJSON(STORE_KEYS.transactions,transactions); } };
+const _posCard=dbPosition; dbPosition=function(today){
+  const p=_posCard(today), t=today||todayStr(); let before=0;
+  dbExtCards().forEach(x=>{ p.cardIn+=x.amt; p.cardFees+=x.fee; p.cardTax+=x.tax; if(x.date<t) before+=x.amt-x.fee-x.tax;
+    if(x.tax){ const y=toLatinDigits(jalaliStr(x.date)).slice(0,4); p.taxByYear[y]=(p.taxByYear[y]||0)+x.tax; } });
+  p.cardPending=p.cardIn-p.cardFees-p.cardTax-p.settles;
+  // کارت‌خوانِ قبل از امروز (دفتر + فاکتور) منهای تسویه‌ها
+  daybook.forEach(x=>{ if(x.date<t&&x.method==='card'&&(x.kind==='sale'||x.kind==='collect')) before+=(x.kind==='sale'?x.paid:x.amount)-(x.fee||0)-(x.tax||0); });
+  p.cardLate=Math.max(0,before-p.settles); return p; };
+const _dayCard=dbDay; dbDay=function(date){ const r=_dayCard(date); dbExtCards().forEach(x=>{ if(x.date===date){ r.card+=x.amt; r.fees+=x.fee; r.tax+=x.tax; } }); return r; };
+const _revCard=dbRevenueInRange; dbRevenueInRange=function(from,to){ const r=_revCard(from,to);
+  dbExtCards().forEach(x=>{ if(x.date>=from&&x.date<=to){ r.fees+=x.fee; r.tax+=x.tax; r.profit-=x.fee; } }); return r; };
 </script>
 <script id="vaultLayer">
 /* لایه‌ی قفل و رمزگذاری — قبل از اجرای برنامه اجرا می‌شود.
