@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;sha256-9wH61RRY+MsQakuqiuFOhcG2040GrTOpoAAV0LwA/hI=&#x27; &#x27;sha256-OdmGArC77uLlae4SHqwT6ohMOjpZQWducidvQrG+7Zc=&#x27; &#x27;sha256-VdX+sAkKAr8mBiayH7+lEbnOjEuoQiLN/GQIvorw4wE=&#x27; &#x27;sha256-WwyqADWsDaiayaiAYJ3JDDTDW9qWRnGLo7pILw39gKM=&#x27; &#x27;sha256-xE2ipjx9MIUTWWQrecjPJMuq9RWq1NgSaH9WEHcnTVE=&#x27; https://accounts.google.com/gsi/client; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://accounts.google.com/gsi/style; img-src &#x27;self&#x27; data: blob:; font-src &#x27;self&#x27; data:; media-src &#x27;self&#x27; data: blob:; connect-src &#x27;self&#x27; https://accounts.google.com https://www.googleapis.com https://oauth2.googleapis.com; frame-src data: https://accounts.google.com; worker-src &#x27;self&#x27;; manifest-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;sha256-9wH61RRY+MsQakuqiuFOhcG2040GrTOpoAAV0LwA/hI=&#x27; &#x27;sha256-M+RmAItuMp7GY+U5lnUtf94w+82hCkTDSOSkv+1Q0OQ=&#x27; &#x27;sha256-OdmGArC77uLlae4SHqwT6ohMOjpZQWducidvQrG+7Zc=&#x27; &#x27;sha256-WwyqADWsDaiayaiAYJ3JDDTDW9qWRnGLo7pILw39gKM=&#x27; &#x27;sha256-xE2ipjx9MIUTWWQrecjPJMuq9RWq1NgSaH9WEHcnTVE=&#x27; https://accounts.google.com/gsi/client; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://accounts.google.com/gsi/style; img-src &#x27;self&#x27; data: blob:; font-src &#x27;self&#x27; data:; media-src &#x27;self&#x27; data: blob:; connect-src &#x27;self&#x27; https://accounts.google.com https://www.googleapis.com https://oauth2.googleapis.com; frame-src data: https://accounts.google.com; worker-src &#x27;self&#x27;; manifest-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
 <meta name="author" content="فرشاد شهرت">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>حساب‌داری لومرا استیل</title>
@@ -12898,6 +12898,50 @@ const _rdvPr=renderDaybookView; renderDaybookView=function(){ const h=_rdvPr(), 
 document.addEventListener('click', e=>{ if(!e.target.closest('#dbPrGo')) return;
   const r=dbSetProfile($('dbPrSale').value,{materialId:$('dbPrMat').value, qty:svNum($('dbPrQty').value), unit:$('dbPrUnit').value});
   if(!r.ok){ alert(r.err); return; } if(r.short>0) alert('موجودی انبار '+stFa(r.short)+' کیلو کم بود؛ همهٔ موجودی کم شد'); render(); });
+/* تطبیق کارت‌خوان با رسید روزانه + چاپ خلاصهٔ روز */
+// همهٔ کارت‌کشیدن‌های یک روز (دفتر + فاکتور + پرونده)، مستقل از تنظیم درصدها
+function dbCardDay(date){
+  const L=[]; daybook.forEach(x=>{ if(x.date===date&&x.method==='card'){ const a=x.kind==='sale'?x.paid:(x.kind==='collect'?x.amount:0); if(a>0) L.push({amt:a, who:x.customer||''}); } });
+  const amtOf=p=>Math.round(svNum(String(p.amount||'')))||0;
+  invoices.forEach(i=>{ if(i.status!=='final'&&i.status!=='paid') return;
+    let covered=daybook.reduce((s,x)=>s+(x.kind==='sale'&&x.method==='card'&&x.invoiceId===i.id?x.paid:0),0);
+    (i.payments||[]).forEach(p=>{ if(p.method!=='card') return; const a=amtOf(p), used=Math.min(covered,a); covered-=used; if(p.date===date&&a>used) L.push({amt:a-used, who:'فاکتور'}); }); });
+  transactions.forEach(t=>{ if(t.type==='credit'&&t.method==='card'&&t.date===date&&amtOf(t)>0) L.push({amt:amtOf(t), who:'حساب مشتری'}); });
+  return {items:L, total:L.reduce((s,x)=>s+x.amt,0), count:L.length};
+}
+const dbReconGet=d=>((brandInfo.daybook||{}).recon||{})[d]||null;
+function dbReconSet(date,total,count){
+  if(!(total>=0)) return false; const c=brandInfo.daybook||{};
+  brandInfo.daybook={...c, recon:{...(c.recon||{}), [date]:{total:Math.round(total), count:count>0?Math.floor(count):0}}};
+  saveJSON(STORE_KEYS.brandInfo,brandInfo); return true;
+}
+function dbReconText(date){
+  const r=dbReconGet(date); if(!r) return ''; const a=dbCardDay(date), diff=r.total-a.total;
+  const n=r.count&&r.count!==a.count?` · تعداد: رسید ${stFa(r.count)}، برنامه ${stFa(a.count)}`:'';
+  return (diff===0?'✓ مبلغ با رسید یکی است':diff>0?`⚠ ${fmt(diff)} تومان در برنامه ثبت نشده`:`⚠ برنامه ${fmt(-diff)} تومان بیشتر از رسید است`)+n;
+}
+function dbReconCardHTML(){
+  const d=dbViewDate||todayStr(), a=dbCardDay(d), r=dbReconGet(d);
+  return `<div class="card" style="margin-top:10px"><div class="card-title"><span>تطبیق کارت‌خوان</span><span class="small">${jalaliStr(d)}</span></div>
+    <div>برنامه: <b>${fmt(a.total)}</b> تومان · ${stFa(a.count)} تراکنش</div>
+    <div class="row-flex" style="gap:6px;margin-top:6px"><input id="dbRcTotal" inputmode="numeric" placeholder="جمع رسید (تومان)" value="${r?r.total:''}" style="flex:2"><input id="dbRcCount" inputmode="numeric" placeholder="تعداد" value="${r&&r.count?r.count:''}" style="flex:1"></div>
+    <div role="status" style="margin-top:6px">${dbReconText(d)}</div>
+    <div class="row-flex" style="gap:6px;margin-top:6px"><button type="button" id="dbRcGo" data-d="${d}" class="btn btn-black" style="flex:1">تطبیق</button><button type="button" id="dbRcPrint" data-d="${d}" class="btn btn-outline" style="flex:1">چاپ خلاصهٔ روز</button></div></div>`;
+}
+function dbDayPrintHTML(date){
+  const s=dbDay(date), a=dbCardDay(date), row=(k,v)=>`<tr><td>${k}</td><td>${v}</td></tr>`;
+  const sales=daybook.filter(x=>x.date===date&&x.kind==='sale').reduce((t,x)=>t+x.amount,0);
+  return `<h3>خلاصهٔ روز ${jalaliStr(date)}</h3><table>${row('فروش دفتر',fmt(sales))}${row('کارت‌خوان (همه)',fmt(a.total)+' · '+stFa(a.count)+' تراکنش')}${row('کارمزد کارت‌خوان',fmt(s.fees))}${row('مالیات کسرشده',fmt(s.tax))}</table>
+    ${dbReconGet(date)?`<p>${dbReconText(date)}</p>`:''}<h4>تراکنش‌های کارت</h4><table>${a.items.map(x=>row(escapeAttr(x.who)||'—',fmt(x.amt))).join('')||row('—','۰')}</table>`;
+}
+const _rdvRc=renderDaybookView; renderDaybookView=function(){ const h=_rdvRc(), mk='<div class="card" style="margin-top:10px">', i=h.indexOf(mk); return i<0?h+dbReconCardHTML():h.slice(0,i)+dbReconCardHTML()+h.slice(i); };
+(function(){ const st=document.createElement('style'); st.textContent='#dbPrint{display:none}@media print{body.db-printing>*{display:none!important}body.db-printing>#dbPrint{display:block!important;direction:rtl;color:#000;background:#fff}#dbPrint table{width:100%;border-collapse:collapse}#dbPrint td{border:1px solid #999;padding:4px}}'; document.head.appendChild(st); })();
+window.addEventListener('afterprint',()=>document.body.classList.remove('db-printing'));
+document.addEventListener('click', e=>{
+  const go=e.target.closest('#dbRcGo'), pr=e.target.closest('#dbRcPrint');
+  if(go){ const t=toLatinDigits($('dbRcTotal').value).replace(/[^\d]/g,''); if(t===''){ alert('جمع رسید را وارد کنید'); return; } dbReconSet(go.dataset.d,+t,svNum($('dbRcCount').value)); render(); }
+  if(pr){ let el=document.getElementById('dbPrint'); if(!el){ el=document.createElement('div'); el.id='dbPrint'; document.body.appendChild(el); } el.innerHTML=dbDayPrintHTML(pr.dataset.d); document.body.classList.add('db-printing'); window.print(); }
+});
 /* کارمزد و مالیات کارت‌خوان برای پرداخت‌های کارتیِ فاکتور و پروندهٔ مشتری (از تاریخ ذخیرهٔ تنظیمات دفتر به بعد) */
 function dbStampCards(){
   const c=dbCfg(), from=(brandInfo.daybook||{}).invFrom; if(!from||!(c.cardFeePct||c.cardTaxPct)) return {inv:false, tr:false};
