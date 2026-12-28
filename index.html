@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;sha256-9wH61RRY+MsQakuqiuFOhcG2040GrTOpoAAV0LwA/hI=&#x27; &#x27;sha256-OdmGArC77uLlae4SHqwT6ohMOjpZQWducidvQrG+7Zc=&#x27; &#x27;sha256-WwyqADWsDaiayaiAYJ3JDDTDW9qWRnGLo7pILw39gKM=&#x27; &#x27;sha256-fllcgwwhnaKldtOaBXkq5oTfcNZGNj4SNZ3oTpfImRo=&#x27; &#x27;sha256-xE2ipjx9MIUTWWQrecjPJMuq9RWq1NgSaH9WEHcnTVE=&#x27; https://accounts.google.com/gsi/client; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://accounts.google.com/gsi/style; img-src &#x27;self&#x27; data: blob:; font-src &#x27;self&#x27; data:; media-src &#x27;self&#x27; data: blob:; connect-src &#x27;self&#x27; https://accounts.google.com https://www.googleapis.com https://oauth2.googleapis.com; frame-src data: https://accounts.google.com; worker-src &#x27;self&#x27;; manifest-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;sha256-9wH61RRY+MsQakuqiuFOhcG2040GrTOpoAAV0LwA/hI=&#x27; &#x27;sha256-EvgchZGn42TXdyml1Pwy4W8wjSM+tC7DN3T2GP3irSc=&#x27; &#x27;sha256-OdmGArC77uLlae4SHqwT6ohMOjpZQWducidvQrG+7Zc=&#x27; &#x27;sha256-WwyqADWsDaiayaiAYJ3JDDTDW9qWRnGLo7pILw39gKM=&#x27; &#x27;sha256-xE2ipjx9MIUTWWQrecjPJMuq9RWq1NgSaH9WEHcnTVE=&#x27; https://accounts.google.com/gsi/client; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://accounts.google.com/gsi/style; img-src &#x27;self&#x27; data: blob:; font-src &#x27;self&#x27; data:; media-src &#x27;self&#x27; data: blob:; connect-src &#x27;self&#x27; https://accounts.google.com https://www.googleapis.com https://oauth2.googleapis.com; frame-src data: https://accounts.google.com; worker-src &#x27;self&#x27;; manifest-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
 <meta name="author" content="فرشاد شهرت">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>حساب‌داری لومرا استیل</title>
@@ -5431,7 +5431,7 @@ function renderInvoiceEditTab(){
       <input inputmode="decimal" id="invDiscountPct" placeholder="تخفیف ٪" value="${escapeAttr(invDraft.discountPct)}" style="flex:1">
       <input inputmode="decimal" id="invDiscountAmount" placeholder="تخفیف (تومان)" value="${escapeAttr(invDraft.discountAmount)}" style="flex:1">
     </div>
-    ${invClubPanelHTML()}
+    
     <div id="invProfitHint">${invoiceProfitHintHTML(t)}</div>
 
     <h2 class="sec">جزئیات اقلام در چاپ</h2>
@@ -5793,7 +5793,7 @@ function bindInvoiceEditEvents(){ invCollapseSections();
   document.getElementById('invShootPlace')?.addEventListener('change', e=>{ invDraft.shoot.place = e.target.value; });
   document.getElementById('invShootPlaceNote')?.addEventListener('input', e=>{ invDraft.shoot.placeNote = e.target.value; });
   bindPlanEvents();
-  bindClubInvoiceEvents();
+  
   document.getElementById('invAddJobCostBtn')?.addEventListener('click', ()=>{
     if(!Array.isArray(invDraft.jobCosts)) invDraft.jobCosts = [];
     invDraft.jobCosts.push(blankJobCost());
@@ -7104,7 +7104,7 @@ function renderCustomersTab(){
         </div>`;
       }).join('')}
 
-      ${clubBlockHTML(c)}
+      
       <div class="row-flex" style="gap:8px;margin-top:12px"><button id="custNewInvoice" class="btn btn-outline" style="flex:1;font-size:12px">+ فاکتور جدید</button><button id="custReportBtn" class="btn btn-outline" style="flex:1;font-size:12px">گزارش HTML</button><button id="custNewContract" class="btn btn-outline" style="flex:1;font-size:12px">+ قرارداد جدید</button></div>
       <div style="margin-top:16px;font-weight:700;font-size:13px">برنامه‌های کاریی این مشتری</div>
       ${custBookings.length===0 ? '<p class="empty">برنامه کاریی ثبت نشده</p>' : custBookings.map(b=>`<div class="card" style="margin-top:8px"><div class="card-title"><span ${b.invoiceId?`data-open-project="${b.invoiceId}" style="cursor:pointer;text-decoration:underline dotted"`:''}>${escapeAttr(b.title||'برنامه کاری')}</span><span style="font-size:11px;font-weight:700;color:${BOOKING_STATUS_COLORS[b.status]||'#6B7075'}">${BOOKING_STATUS[b.status]||''}</span></div><div class="card-sub">${bkWeekday(b.date)} ${jalaliStr(b.date)} — ${bkTimeStr(b)}</div></div>`).join('')}
@@ -7143,7 +7143,7 @@ function renderCustomersTab(){
 }
 
 function bindCustomersEvents(){
-  bindClubCustomerEvents();
+  
   document.getElementById('custReportBtn')?.addEventListener('click', ()=>{ const c = customers.find(x=>x.id===activeCustomerId); if(c) exportCustomerReport(c.id); });
   document.getElementById('custNewInvoice')?.addEventListener('click', ()=>{
     const c = customers.find(x=>x.id===activeCustomerId); if(!c) return;
@@ -9408,7 +9408,7 @@ renderBottomTabBar=function(){
 const _subnavBase2=subnavHTML;
 subnavHTML=function(){
   let items=null;
-  if(tab==='club' || (tab==='customers' && custView==='list')) items=[['customers','مشتریان'],['club','باشگاه']];
+  if(tab==='club' || (tab==='customers' && custView==='list')) items=[['customers','مشتریان']];
   else if(tab==='dashboard' || tab==='report') return '';
   else if(tab==='cheques' || (tab==='expenses' && expView==='summary')) items=[['expenses','هزینه‌ها'],['cheques','چک‌ها']];
   if(!items) return _subnavBase2();
@@ -10342,7 +10342,7 @@ let atelierCurrentUser = null;
 let atelierWelcomePending = false;
 const ATELIER_PERMS = [
   ['home','خانه و خلاصه مدیریتی'],['ops','عملیات روزانه'],['bookings','برنامه‌های کاری'],['editing','پیگیری مسئول'],['rentals','تأمین‌کنندگان و پیمانکاران'],
-  ['invoice','فاکتورها'],['contracts','قراردادها'],['customers','مشتریان'],['quote','قیمت‌گیری سریع'],['club','باشگاه مشتریان'],
+  ['invoice','فاکتورها'],['contracts','قراردادها'],['customers','مشتریان'],['quote','قیمت‌گیری سریع'],
   ['expenses','هزینه‌ها'],['cheques','چک‌ها'],['dashboard','داشبورد مدیریتی'],
   ['products','خدمات و مجموعه‌ها'],['tariff','تعرفه'],['materials','مواد مصرفی'],['staff','کادر'],['equipment','تجهیزات']
 ];
@@ -12909,6 +12909,8 @@ const _posCard=dbPosition; dbPosition=function(today){
 const _dayCard=dbDay; dbDay=function(date){ const r=_dayCard(date); dbExtCards().forEach(x=>{ if(x.date===date){ r.card+=x.amt; r.fees+=x.fee; r.tax+=x.tax; } }); return r; };
 const _revCard=dbRevenueInRange; dbRevenueInRange=function(from,to){ const r=_revCard(from,to);
   dbExtCards().forEach(x=>{ if(x.date>=from&&x.date<=to){ r.fees+=x.fee; r.tax+=x.tax; r.profit-=x.fee; } }); return r; };
+// اولین نمایش (در 69) قبل از تعریف بخش‌های بعدی انجام می‌شود؛ یک بار دیگر رسم شود
+render();
 </script>
 <script id="vaultLayer">
 /* لایه‌ی قفل و رمزگذاری — قبل از اجرای برنامه اجرا می‌شود.
