@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;sha256-9wH61RRY+MsQakuqiuFOhcG2040GrTOpoAAV0LwA/hI=&#x27; &#x27;sha256-OdmGArC77uLlae4SHqwT6ohMOjpZQWducidvQrG+7Zc=&#x27; &#x27;sha256-UXLEo/F/BaQjve3/GSk191KVz1wnNeqTTnOyij2t/1U=&#x27; &#x27;sha256-WwyqADWsDaiayaiAYJ3JDDTDW9qWRnGLo7pILw39gKM=&#x27; &#x27;sha256-xE2ipjx9MIUTWWQrecjPJMuq9RWq1NgSaH9WEHcnTVE=&#x27; https://accounts.google.com/gsi/client; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://accounts.google.com/gsi/style; img-src &#x27;self&#x27; data: blob:; font-src &#x27;self&#x27; data:; media-src &#x27;self&#x27; data: blob:; connect-src &#x27;self&#x27; https://accounts.google.com https://www.googleapis.com https://oauth2.googleapis.com; frame-src data: https://accounts.google.com; worker-src &#x27;self&#x27;; manifest-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;sha256-9wH61RRY+MsQakuqiuFOhcG2040GrTOpoAAV0LwA/hI=&#x27; &#x27;sha256-OdmGArC77uLlae4SHqwT6ohMOjpZQWducidvQrG+7Zc=&#x27; &#x27;sha256-VdX+sAkKAr8mBiayH7+lEbnOjEuoQiLN/GQIvorw4wE=&#x27; &#x27;sha256-WwyqADWsDaiayaiAYJ3JDDTDW9qWRnGLo7pILw39gKM=&#x27; &#x27;sha256-xE2ipjx9MIUTWWQrecjPJMuq9RWq1NgSaH9WEHcnTVE=&#x27; https://accounts.google.com/gsi/client; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://accounts.google.com/gsi/style; img-src &#x27;self&#x27; data: blob:; font-src &#x27;self&#x27; data:; media-src &#x27;self&#x27; data: blob:; connect-src &#x27;self&#x27; https://accounts.google.com https://www.googleapis.com https://oauth2.googleapis.com; frame-src data: https://accounts.google.com; worker-src &#x27;self&#x27;; manifest-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
 <meta name="author" content="فرشاد شهرت">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>حساب‌داری لومرا استیل</title>
@@ -12869,6 +12869,35 @@ document.addEventListener('click', e=>{
   const c=q('.db-stk-clear'); if(c){ dbClearStock(c.dataset.id); render(); }
 });
 try{ dbStockSync(); }catch(e){ console.error(e); }
+/* کسر پروفیل از انبار برای فروش دفتر (شاخه یا متر). از همان x.stock و همگام‌سازی انبار دفتر استفاده می‌کند (ضخامت پروفیل = ۰) */
+function dbProfileLots(id){ return stockLots.filter(l=>l.materialId===id&&(l.owner||'workshop')==='workshop'&&l.kgLeft>0).sort((a,b)=>String(a.buyDate).localeCompare(String(b.buyDate))||(a.createdAt-b.createdAt)); }
+function dbSetProfile(entryId,o){
+  const x=daybook.find(e=>e.id===entryId); if(!x||x.kind!=='sale') return {ok:false, err:'ردیف فروش پیدا نشد'};
+  if(x.stock) return {ok:false, err:'این فروش قبلاً از انبار کسر شده؛ اول «برگرداندن به انبار» را بزنید'};
+  const m=sheetMaterialById(o.materialId), qty=+o.qty; if(!m||!isProfile(m)) return {ok:false, err:'پروفیل را انتخاب کنید'};
+  if(!(qty>0)||qty>1e5) return {ok:false, err:'تعداد یا متر را درست وارد کنید'};
+  const lot=dbProfileLots(m.id)[0]; if(!lot) return {ok:false, err:'موجودی این پروفیل صفر است'};
+  const unit=o.unit==='m'?'m':'bar', meters=unit==='m'?qty:qty*(+lot.l||0)/1000, kg=Math.round(profileKgPerMExact(m)*meters*1000)/1000;
+  if(!(kg>0)) return {ok:false, err:'طول شاخه یا وزن هر متر این پروفیل ثبت نشده'};
+  x.stock={materialId:m.id, thickness:0, kg, qty, unit, source:'manual'}; x.stockSkip=false; dbStockSync();
+  return {ok:true, kg, short:x.stockShort||0};
+}
+const _badgePr=dbStockBadge; dbStockBadge=function(x){ const h=_badgePr(x), s=x.stock; if(!h||!s.unit) return h;
+  return h.replace(/از انبار کسر شد:[^<]*?mm/, ()=>{ const m=sheetMaterialById(s.materialId); return `از انبار کسر شد: ${stFa(s.qty)} ${s.unit==='m'?'متر':'شاخه'} ${escapeAttr(m?m.name:'')}`; }); };
+function dbProfileCardHTML(){
+  const mats=sheetMaterials.filter(m=>isProfile(m)&&dbProfileLots(m.id).length);
+  const sales=daybook.filter(x=>x.kind==='sale'&&!x.stock).sort((a,b)=>(b.ts||0)-(a.ts||0)).slice(0,30);
+  if(!mats.length||!sales.length) return '';
+  return `<div class="card" style="margin-top:10px"><div class="card-title"><span>کسر پروفیل از انبار</span></div>
+    <select id="dbPrSale" aria-label="فروش">${sales.map(x=>`<option value="${x.id}">${jalaliStr(x.date)} · ${fmt(x.amount)}${x.customer?' · '+escapeAttr(x.customer):''}</option>`).join('')}</select>
+    <select id="dbPrMat" aria-label="پروفیل" style="margin-top:6px">${mats.map(m=>`<option value="${m.id}">${escapeAttr(m.name)}</option>`).join('')}</select>
+    <div class="row-flex" style="gap:6px;margin-top:6px"><input id="dbPrQty" inputmode="decimal" placeholder="مقدار" style="flex:2"><select id="dbPrUnit" aria-label="واحد" style="flex:1"><option value="bar">شاخه</option><option value="m">متر</option></select></div>
+    <button type="button" id="dbPrGo" class="btn btn-black" style="width:100%;margin-top:6px">کسر از انبار</button></div>`;
+}
+const _rdvPr=renderDaybookView; renderDaybookView=function(){ const h=_rdvPr(), mk='<div class="card" style="margin-top:10px">', i=h.indexOf(mk); return i<0?h+dbProfileCardHTML():h.slice(0,i)+dbProfileCardHTML()+h.slice(i); };
+document.addEventListener('click', e=>{ if(!e.target.closest('#dbPrGo')) return;
+  const r=dbSetProfile($('dbPrSale').value,{materialId:$('dbPrMat').value, qty:svNum($('dbPrQty').value), unit:$('dbPrUnit').value});
+  if(!r.ok){ alert(r.err); return; } if(r.short>0) alert('موجودی انبار '+stFa(r.short)+' کیلو کم بود؛ همهٔ موجودی کم شد'); render(); });
 /* کارمزد و مالیات کارت‌خوان برای پرداخت‌های کارتیِ فاکتور و پروندهٔ مشتری (از تاریخ ذخیرهٔ تنظیمات دفتر به بعد) */
 function dbStampCards(){
   const c=dbCfg(), from=(brandInfo.daybook||{}).invFrom; if(!from||!(c.cardFeePct||c.cardTaxPct)) return {inv:false, tr:false};
