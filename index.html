@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;sha256-9wH61RRY+MsQakuqiuFOhcG2040GrTOpoAAV0LwA/hI=&#x27; &#x27;sha256-EvgchZGn42TXdyml1Pwy4W8wjSM+tC7DN3T2GP3irSc=&#x27; &#x27;sha256-OdmGArC77uLlae4SHqwT6ohMOjpZQWducidvQrG+7Zc=&#x27; &#x27;sha256-WwyqADWsDaiayaiAYJ3JDDTDW9qWRnGLo7pILw39gKM=&#x27; &#x27;sha256-xE2ipjx9MIUTWWQrecjPJMuq9RWq1NgSaH9WEHcnTVE=&#x27; https://accounts.google.com/gsi/client; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://accounts.google.com/gsi/style; img-src &#x27;self&#x27; data: blob:; font-src &#x27;self&#x27; data:; media-src &#x27;self&#x27; data: blob:; connect-src &#x27;self&#x27; https://accounts.google.com https://www.googleapis.com https://oauth2.googleapis.com; frame-src data: https://accounts.google.com; worker-src &#x27;self&#x27;; manifest-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;sha256-9wH61RRY+MsQakuqiuFOhcG2040GrTOpoAAV0LwA/hI=&#x27; &#x27;sha256-OdmGArC77uLlae4SHqwT6ohMOjpZQWducidvQrG+7Zc=&#x27; &#x27;sha256-UXLEo/F/BaQjve3/GSk191KVz1wnNeqTTnOyij2t/1U=&#x27; &#x27;sha256-WwyqADWsDaiayaiAYJ3JDDTDW9qWRnGLo7pILw39gKM=&#x27; &#x27;sha256-xE2ipjx9MIUTWWQrecjPJMuq9RWq1NgSaH9WEHcnTVE=&#x27; https://accounts.google.com/gsi/client; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://accounts.google.com/gsi/style; img-src &#x27;self&#x27; data: blob:; font-src &#x27;self&#x27; data:; media-src &#x27;self&#x27; data: blob:; connect-src &#x27;self&#x27; https://accounts.google.com https://www.googleapis.com https://oauth2.googleapis.com; frame-src data: https://accounts.google.com; worker-src &#x27;self&#x27;; manifest-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
 <meta name="author" content="فرشاد شهرت">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>حساب‌داری لومرا استیل</title>
@@ -12909,6 +12909,9 @@ const _posCard=dbPosition; dbPosition=function(today){
 const _dayCard=dbDay; dbDay=function(date){ const r=_dayCard(date); dbExtCards().forEach(x=>{ if(x.date===date){ r.card+=x.amt; r.fees+=x.fee; r.tax+=x.tax; } }); return r; };
 const _revCard=dbRevenueInRange; dbRevenueInRange=function(from,to){ const r=_revCard(from,to);
   dbExtCards().forEach(x=>{ if(x.date>=from&&x.date<=to){ r.fees+=x.fee; r.tax+=x.tax; r.profit-=x.fee; } }); return r; };
+// بخش اجارهٔ تجهیزات فقط وقتی دیده می‌شود که از قبل رکورد اجاره داشته باشید؛ کارت تأمین‌کنندگان همیشه هست
+const _rrtOnly=renderRentalsTab; renderRentalsTab=function(){ const h=_rrtOnly(); if(rentals.length||rentalView==='form') return h;
+  const i=h.indexOf('<div class="card" style="margin-top:16px">'); return i<0?h:h.slice(i); };
 // اولین نمایش (در 69) قبل از تعریف بخش‌های بعدی انجام می‌شود؛ یک بار دیگر رسم شود
 render();
 </script>
