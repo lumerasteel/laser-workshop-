@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;sha256-9wH61RRY+MsQakuqiuFOhcG2040GrTOpoAAV0LwA/hI=&#x27; &#x27;sha256-HLDNaf3cMW8jFt8L8+duFe8jLKpQe6YJFXFUlJB3eMc=&#x27; &#x27;sha256-OdmGArC77uLlae4SHqwT6ohMOjpZQWducidvQrG+7Zc=&#x27; &#x27;sha256-WwyqADWsDaiayaiAYJ3JDDTDW9qWRnGLo7pILw39gKM=&#x27; &#x27;sha256-xE2ipjx9MIUTWWQrecjPJMuq9RWq1NgSaH9WEHcnTVE=&#x27; https://accounts.google.com/gsi/client; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://accounts.google.com/gsi/style; img-src &#x27;self&#x27; data: blob:; font-src &#x27;self&#x27; data:; media-src &#x27;self&#x27; data: blob:; connect-src &#x27;self&#x27; https://accounts.google.com https://www.googleapis.com https://oauth2.googleapis.com; frame-src data: https://accounts.google.com; worker-src &#x27;self&#x27;; manifest-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;sha256-22J67I+blWuirON4MjUNOBTQqXiSxPdSkI8Pgy+iBnE=&#x27; &#x27;sha256-9wH61RRY+MsQakuqiuFOhcG2040GrTOpoAAV0LwA/hI=&#x27; &#x27;sha256-OdmGArC77uLlae4SHqwT6ohMOjpZQWducidvQrG+7Zc=&#x27; &#x27;sha256-WwyqADWsDaiayaiAYJ3JDDTDW9qWRnGLo7pILw39gKM=&#x27; &#x27;sha256-xE2ipjx9MIUTWWQrecjPJMuq9RWq1NgSaH9WEHcnTVE=&#x27; https://accounts.google.com/gsi/client; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://accounts.google.com/gsi/style; img-src &#x27;self&#x27; data: blob:; font-src &#x27;self&#x27; data:; media-src &#x27;self&#x27; data: blob:; connect-src &#x27;self&#x27; https://accounts.google.com https://www.googleapis.com https://oauth2.googleapis.com; frame-src data: https://accounts.google.com; worker-src &#x27;self&#x27;; manifest-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
 <meta name="author" content="فرشاد شهرت">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>حساب‌داری لومرا استیل</title>
@@ -2569,7 +2569,7 @@ function invoiceMatchesQuickFilter(inv){
 
 /* ===== تم برنامه و تم فاکتور ===== */
 const THEME_PALETTES = [
-  { id:'classic', label:'گرافیت و قرمز', accent:'#E61E32', ink:'#2F3338', bg:'#F2F3F5' },
+  { id:'classic', label:'سرمه‌ای (هماهنگ با برنامه)', accent:'#1F3A5F', ink:'#16202D', bg:'#F3F5F8' },
   { id:'ocean',   label:'اقیانوسی',      accent:'#1E7FD6', ink:'#1F3A4D', bg:'#EEF3F8' },
   { id:'forest',  label:'جنگلی',         accent:'#1F8A5B', ink:'#23372B', bg:'#EFF4F0' },
   { id:'royal',   label:'بنفش سلطنتی',   accent:'#7A4FD6', ink:'#2E2A47', bg:'#F3F1F8' },
@@ -2615,8 +2615,8 @@ function invoiceThemeAttrs(){
   const t = themeSettings.invoice, p = themePalette(t.preset);
   const accent = isHexColor(t.custom) ? t.custom : p.accent;
   const classic = p.id==='classic';
-  const soft = classic ? '#F7F7F7' : hexMix(p.ink, '#ffffff', 0.95);
-  const muted = classic ? '#6B7075' : hexMix(p.ink, '#ffffff', 0.35);
+  const soft = classic ? '#F3F5F8' : hexMix(p.ink, '#ffffff', 0.95);
+  const muted = classic ? '#586474' : hexMix(p.ink, '#ffffff', 0.35);
   return { cls: 'a4-style-' + (INVOICE_STYLES[t.style] ? t.style : 'classic'),
            style: `--a4-accent:${accent};--a4-ink:${p.ink};--a4-muted:${muted};--a4-soft:${soft};--a4-head-bg:${p.ink};` };
 }
@@ -12608,10 +12608,10 @@ function renderCashflowView(){
   return `<div class="card"><div class="card-title"><span>پیش‌بینی نقدینگی (۹۰ روز آینده)</span><span class="badge-activity">برآورد</span></div>
     <div class="row-flex" style="gap:6px;margin-top:8px"><input id="cfwOpening" inputmode="numeric" value="${c.opening||''}" placeholder="موجودی نقد و بانک امروز (تومان)" style="flex:2"><input id="cfwDue" inputmode="numeric" value="${c.dueDays}" placeholder="مهلت پیش‌فرض (روز)" style="flex:1"></div>
     <button id="cfwSave" class="btn btn-red" style="width:100%;margin-top:8px">ذخیره</button>
-    ${f.shortage?`<div style="color:#b91c1c;margin-top:10px;font-size:14px">⚠ کمبود نقدینگی: مانده در پایان بازهٔ ${jalaliStr(f.shortage.from)} تا ${jalaliStr(f.shortage.to)} منفی می‌شود (${fmt(f.shortage.end)} تومان).</div>`:''}
+    ${f.shortage?`<div style="color:var(--pro-due,#B3261E);margin-top:10px;font-size:14px">⚠ کمبود نقدینگی: مانده در پایان بازهٔ ${jalaliStr(f.shortage.from)} تا ${jalaliStr(f.shortage.to)} منفی می‌شود (${fmt(f.shortage.end)} تومان).</div>`:''}
     ${f.periods.map((p,i)=>`<div style="margin-top:10px"><b>بازهٔ ${stFa(i+1)}: ${jalaliStr(p.from)} تا ${jalaliStr(p.to)}</b>
       ${row('چک‌های دریافتی',fmt(p.inCheques))}${row('مانده فاکتورها',fmt(p.inInvoices))}${row('چک‌های پرداختی',fmt(-p.outCheques))}${row('بدهی تأمین‌کنندگان',fmt(-p.outSuppliers))}${row('هزینه‌های تکرارشونده',fmt(-p.outRecurring))}
-      ${row('<b>مانده پایان بازه</b>','<b>'+fmt(p.end)+'</b>',p.end<0?'color:#b91c1c':'')}</div>`).join('')}
+      ${row('<b>مانده پایان بازه</b>','<b>'+fmt(p.end)+'</b>',p.end<0?'color:var(--pro-due,#B3261E)':'')}</div>`).join('')}
     <div class="muted" style="font-size:12px;margin-top:10px;line-height:1.9">فرض‌ها: مانده فاکتورها در «تاریخ فاکتور + ${stFa(c.dueDays)} روز» و بدهی تأمین‌کنندگان در «امروز + ${stFa(c.dueDays)} روز» می‌آید؛ هزینه‌های تکرارشونده میانگین ماهانهٔ ۹۰ روز اخیر است (${fmt(f.monthlyRecurring)} تومان). چک‌های سررسیدگذشته (خالص ${fmt(f.overdue)}) در بازهٔ اول‌اند.${(f.undated.inflow||f.undated.outflow)?` بدون تاریخ: ورودی ${fmt(f.undated.inflow)} · خروجی ${fmt(f.undated.outflow)}.`:''}${(f.later.inflow||f.later.outflow)?` بعد از ۹۰ روز: ورودی ${fmt(f.later.inflow)} · خروجی ${fmt(f.later.outflow)}.`:''}</div></div>`;
 }
 const _rxtCf=renderExpensesTab; renderExpensesTab=function(){ if(expView==='cashflow') return expSubNav()+renderCashflowView(); return _rxtCf(); };
@@ -12750,7 +12750,7 @@ function dbQuickHTML(){
     <input id="dbNote" placeholder="یادداشت: مثلاً ورق ۳۰ کیلو با خم؛ فردا پولش را می‌آورد" style="margin-top:6px">
     <div class="row-flex" style="gap:6px;margin-top:8px"><button id="dbBtnCash" type="button" class="btn btn-red" style="flex:1">نقد</button><button id="dbBtnCard" type="button" class="btn btn-outline" style="flex:1">کارت</button><button id="dbBtnTransfer" type="button" class="btn btn-outline" style="flex:1">حواله</button><button id="dbBtnCredit" type="button" class="btn btn-outline" style="flex:1">نسیه</button></div>
     <div class="small" style="margin-top:8px">${dbTodayLine()}</div>
-    ${p.overdue>0?`<div class="small" style="color:#b91c1c;margin-top:4px">⚠ ${stFa(p.overdue)} طلب سررسیدگذشته دارید</div>`:''}${p.cardLate>0?`<div class="small" style="color:#b91c1c;margin-top:4px">⚠ ${fmt(p.cardLate)} تومان از کارت‌خوان بیش از ۲۴ ساعت است واریز نشده</div>`:''}</div>`;
+    ${p.overdue>0?`<div class="small" style="color:var(--pro-due,#B3261E);margin-top:4px">⚠ ${stFa(p.overdue)} طلب سررسیدگذشته دارید</div>`:''}${p.cardLate>0?`<div class="small" style="color:var(--pro-due,#B3261E);margin-top:4px">⚠ ${fmt(p.cardLate)} تومان از کارت‌خوان بیش از ۲۴ ساعت است واریز نشده</div>`:''}</div>`;
 }
 const _rhDb=renderHomeTab; renderHomeTab=function(){ return dbQuickHTML()+_rhDb(); };
 // --- صفحهٔ دفتر (زیرمنوی هزینه‌ها) ---
@@ -12761,7 +12761,7 @@ function renderDaybookView(){
   const ed=dbEditId?daybook.find(x=>x.id===dbEditId):null, lastClose=c.closings.slice().sort((a,b)=>b.date.localeCompare(a.date))[0];
   const cell=(a,b)=>`<div class="row-flex" style="justify-content:space-between;font-size:13px;border-top:1px solid var(--c-line,#E4E5E8);padding:5px 0"><span>${a}</span><span>${b}</span></div>`;
   const opt=(O,cur)=>Object.keys(O).map(k=>`<option value="${k}"${cur===k?' selected':''}>${O[k]}</option>`).join('');
-  return `<div class="card" id="dbFormCard"${ed?' style="box-shadow:0 0 0 2px #1E3A5F"':''}><div class="card-title"><span>${ed?'ویرایش ردیف':'دفتر فروش'}</span><span class="badge-activity">برآورد</span></div>
+  return `<div class="card" id="dbFormCard"${ed?' style="box-shadow:0 0 0 2px var(--pro-primary,#1F3A5F)"':''}><div class="card-title"><span>${ed?'ویرایش ردیف':'دفتر فروش'}</span><span class="badge-activity">برآورد</span></div>
     <div class="row-flex" style="gap:6px;margin-top:6px;flex-wrap:wrap"><select id="dbfKind" style="flex:1;min-width:130px">${opt(DB_KINDS,ed?ed.kind:'sale')}</select>${renderJalaliDateInput('dbfDate',ed?ed.date:d,'flex:1;min-width:130px')}</div>
     <div class="row-flex" style="gap:6px;margin-top:6px"><input id="dbfAmount" inputmode="numeric" placeholder="مبلغ (تومان)" value="${ed?ed.amount:''}" style="flex:1"><input id="dbfPaid" inputmode="numeric" placeholder="دریافتی (خالی = همه)" value="${ed&&ed.kind==='sale'&&ed.paid<ed.amount?ed.paid:''}" style="flex:1"></div>
     <div class="row-flex" style="gap:6px;margin-top:6px"><select id="dbfMethod" style="flex:1">${opt(DB_METHODS,ed?ed.method:'cash')}</select><input id="dbfCust" placeholder="مشتری" value="${ed?escapeAttr(ed.customer):''}" style="flex:1"></div>
@@ -12773,11 +12773,11 @@ function renderDaybookView(){
   <div class="card" style="margin-top:10px"><div class="card-title"><span>وضعیت حساب‌ها (از ابتدای دفتر)</span></div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:6px"><input id="dbOpening" inputmode="numeric" value="${c.openingCash||''}" placeholder="موجودی اولیهٔ صندوق (تومان)"><input id="dbCfgFee" inputmode="decimal" value="${c.cardFeePct||''}" placeholder="کارمزد کارت‌خوان (درصد)" aria-label="کارمزد کارت‌خوان (درصد)"><input id="dbCfgTax" inputmode="decimal" value="${c.cardTaxPct||''}" placeholder="مالیات کسرشده (درصد)" aria-label="مالیات کسرشده (درصد)"><input id="dbCfgMargin" inputmode="decimal" value="${c.marginPct||''}" placeholder="سود تقریبی فروش دفتر (درصد)"></div>
     <button id="dbCfgSave" type="button" class="btn btn-outline" style="width:100%;margin-top:6px;font-size:12px">ذخیرهٔ تنظیمات دفتر</button>
-    ${cell('موجودی نقد صندوق (اولیه + نقد دریافتی − واریز به حساب)','<b>'+fmt(p.cashInHand)+'</b>')}${cell('کارت‌خوان تسویه‌نشده (کارت دریافتی − کارمزد − مالیات − تسویه)',fmt(p.cardPending))}${p.cardLate>0?cell('<span style="color:#b91c1c">⚠ واریز نشدهٔ بیش از ۲۴ ساعت</span>',fmt(p.cardLate)):''}${cell('کل کارمزد کارت‌خوان',fmt(p.cardFees))}${Object.keys(p.taxByYear).sort().reverse().map(y=>cell('مالیات کسرشده در سال '+stFa(y),'<b>'+fmt(p.taxByYear[y])+'</b>')).join('')}${cell('ورودی به حساب بانکی (حواله + واریز نقد + تسویه کارت)',fmt(p.bankIn))}${cell('جمع طلب‌ها (نسیه)','<b>'+fmt(p.receivableTotal)+'</b>')}
-    ${p.receivables.map(x=>cell(escapeAttr(x.name)+(x.due?' · قول '+jalaliStr(x.due):'')+(x.overdue?' <span style="color:#b91c1c">⚠ سررسیدگذشته</span>':''),fmt(x.balance))).join('')}</div>
+    ${cell('موجودی نقد صندوق (اولیه + نقد دریافتی − واریز به حساب)','<b>'+fmt(p.cashInHand)+'</b>')}${cell('کارت‌خوان تسویه‌نشده (کارت دریافتی − کارمزد − مالیات − تسویه)',fmt(p.cardPending))}${p.cardLate>0?cell('<span style="color:var(--pro-due,#B3261E)">⚠ واریز نشدهٔ بیش از ۲۴ ساعت</span>',fmt(p.cardLate)):''}${cell('کل کارمزد کارت‌خوان',fmt(p.cardFees))}${Object.keys(p.taxByYear).sort().reverse().map(y=>cell('مالیات کسرشده در سال '+stFa(y),'<b>'+fmt(p.taxByYear[y])+'</b>')).join('')}${cell('ورودی به حساب بانکی (حواله + واریز نقد + تسویه کارت)',fmt(p.bankIn))}${cell('جمع طلب‌ها (نسیه)','<b>'+fmt(p.receivableTotal)+'</b>')}
+    ${p.receivables.map(x=>cell(escapeAttr(x.name)+(x.due?' · قول '+jalaliStr(x.due):'')+(x.overdue?' <span style="color:var(--pro-due,#B3261E)">⚠ سررسیدگذشته</span>':''),fmt(x.balance))).join('')}</div>
   <div class="card" style="margin-top:10px"><div class="card-title"><span>بستن روز (شمارش صندوق)</span></div>
     <div class="row-flex" style="gap:6px;margin-top:6px"><input id="dbCount" inputmode="numeric" placeholder="نقد شمرده‌شدهٔ صندوق (${jalaliStr(d)})" style="flex:2"><button id="dbCloseBtn" type="button" class="btn btn-outline" style="flex:1;font-size:12px">ثبت شمارش</button></div>
-    ${cell('نقد مورد انتظار تا پایان '+jalaliStr(d),fmt(dbCashAt(d)))}${lastClose?cell('آخرین شمارش ('+jalaliStr(lastClose.date)+')',fmt(lastClose.counted)+' · '+(lastClose.diff===0?'بدون اختلاف':`<span style="color:#b91c1c">اختلاف ${fmt(lastClose.diff)}</span>`)):''}</div>
+    ${cell('نقد مورد انتظار تا پایان '+jalaliStr(d),fmt(dbCashAt(d)))}${lastClose?cell('آخرین شمارش ('+jalaliStr(lastClose.date)+')',fmt(lastClose.counted)+' · '+(lastClose.diff===0?'بدون اختلاف':`<span style="color:var(--pro-due,#B3261E)">اختلاف ${fmt(lastClose.diff)}</span>`)):''}</div>
   <div class="card" style="margin-top:10px"><div class="card-title"><span>فروش ۳۰ روز اخیر به تفکیک نوع</span></div>
     ${Object.keys(tags).length?Object.keys(tags).sort((a,b)=>tags[b]-tags[a]).map(k=>cell(k,fmt(tags[k]))).join(''):'<div class="muted" style="font-size:13px">هنوز فروشی ثبت نشده.</div>'}
     <div class="muted" style="font-size:12px;margin-top:6px;line-height:1.8">نوع فروش از یادداشت حدس زده می‌شود؛ اگر یک فروش چند نوع داشته باشد، مبلغ مساوی بین آن‌ها تقسیم می‌شود. فروشی که بعداً فاکتور هم برایش صادر شود خودکار یکی می‌شود و فقط یک بار در گزارش مالی می‌آید.</div></div>`;
@@ -12871,7 +12871,7 @@ const _rrStk=dbRevenueInRange; dbRevenueInRange=function(from,to){ const r=_rrSt
   daybook.forEach(x=>{ if(x.kind!=='sale'||x.date<from||x.date>to||dbIsLinked(x)) return; if(x.stock&&x.stockSig&&x.stockCost>0&&!x.stockShort){ r.profit+=(x.amount-x.stockCost)-Math.round(x.amount*mg/100); r.stockCost=(r.stockCost||0)+x.stockCost; r.stocked=(r.stocked||0)+1; } }); return r; };
 function dbStockBadge(x){
   if(!x.stock||!x.stock.kg) return ''; const m=sheetMaterialById(x.stock.materialId);
-  return ` · <span style="color:#1E3A5F">از انبار کسر شد: ${stFa(x.stock.kg)} کیلو ${escapeAttr(m?m.name:'')} ${stFa(+x.stock.thickness)} mm${dbCovered(x)?' (کسر با فاکتور)':''}${x.stockShort>0?' <span style="color:#b91c1c">⚠ موجودی '+stFa(x.stockShort)+' کیلو کم بود</span>':''}</span> <button type="button" class="btn btn-outline db-stk-clear" data-id="${x.id}" style="font-size:11px;padding:1px 6px">برگرداندن به انبار</button>`;
+  return ` · <span style="color:var(--pro-primary,#1F3A5F)">از انبار کسر شد: ${stFa(x.stock.kg)} کیلو ${escapeAttr(m?m.name:'')} ${stFa(+x.stock.thickness)} mm${dbCovered(x)?' (کسر با فاکتور)':''}${x.stockShort>0?' <span style="color:var(--pro-due,#B3261E)">⚠ موجودی '+stFa(x.stockShort)+' کیلو کم بود</span>':''}</span> <button type="button" class="btn btn-outline db-stk-clear" data-id="${x.id}" style="font-size:11px;padding:1px 6px">برگرداندن به انبار</button>`;
 }
 function dbStockPendingHTML(){
   const L=dbStockPending(); if(!L.length) return '';
@@ -13029,7 +13029,7 @@ function ptViewHTML(){
   const r=reportData(ptPeriod), s=ptSummary(r.netProfit,r.start,r.end);
   return `<div class="card"><select id="ptPeriod" aria-label="بازه">${Object.entries(REPORT_PERIOD_LABELS).map(([k,v])=>`<option value="${k}" ${k===ptPeriod?'selected':''}>${v}</option>`).join('')}</select>
     <div style="margin-top:6px">${jalaliStr(r.start)} تا ${jalaliStr(r.end)} · سود خالص (برآورد برنامه): <b>${fmt(r.netProfit)}</b></div>
-    ${s.ready?'':`<div style="color:#b91c1c">سهم‌ها هنوز کامل نشده (جمع ${stFa(s.total)}٪). بعداً تکمیل کنید.</div>`}
+    ${s.ready?'':`<div style="color:var(--pro-due,#B3261E)">سهم‌ها هنوز کامل نشده (جمع ${stFa(s.total)}٪). بعداً تکمیل کنید.</div>`}
     <div class="small">برداشت شریک را اینجا ثبت کنید، نه در «هزینه‌ها».</div></div>
   ${s.rows.map(p=>`<div class="card pt-card" data-id="${p.id}" style="margin-top:10px"><div class="card-title"><span>${escapeAttr(p.name)}</span></div>
     <div>سرمایه: <b>${fmt(p.capital)}</b> · برداشت سود در این بازه: ${fmt(p.drawn)}</div>
@@ -13074,18 +13074,18 @@ function taxViewHTML(){
   const c=taxCfg(), r=reportData('year'), profit=taxProfit==null?Math.max(0,r.netProfit):taxProfit, T=taxFor(profit), tax=T.tax;
   const held=dbPosition().taxByYear[toLatinDigits(c.year)]||0, ins=taxInsurance(taxWage), st=taxSalary(taxWage);
   const row=(k,v)=>`<div class="row-flex" style="justify-content:space-between;gap:8px;padding:3px 0"><span>${k}</span><b>${v}</b></div>`;
-  const inp=(id,label,v)=>`<label class="small" style="display:block;margin-top:6px">${label}<input id="${id}" class="tax-in" inputmode="numeric" value="${v}"></label>`;
+  const inp=(id,label,v)=>`<div class="small" style="margin-top:8px">${label}</div><input id="${id}" class="tax-in" aria-label="${label}" inputmode="numeric" value="${v}" style="width:100%">`;
   return `<div class="card"><div class="card-title"><span>مالیات عملکرد ${c.year} (برآورد)</span></div>
     ${inp('taxProfit','سود مشمول مالیات سال (تومان)',profit)}
     <div class="small">پیشنهاد برنامه: سود ${jalaliStr(r.start)} تا ${jalaliStr(r.end)}. با حسابدار اصلاح کنید.</div>
     ${T.ok?`${row(T.mode==='partner'?'معافیت کل (دو معافیت، مساوی بین شرکا)':'معافیت ماده ۱۰۱',fmt(T.exempt))}${T.rows.map(x=>row(escapeAttr(x.name)+' · سهم '+fmt(x.share),fmt(x.tax))).join('')}${row('مالیات برآوردی',fmt(tax))}${row('کسرشده از کارت‌خوان ('+c.year+')',fmt(held))}${row(held>tax?'اضافه پرداخت':'مانده',fmt(Math.abs(tax-held)))}`
-      :'<div style="color:#b91c1c">سهم شرکا کامل نیست (جمع باید ۱۰۰ باشد). درصدها را در «شرکا» وارد کنید تا مالیات حساب شود.</div>'}
+      :'<div style="color:var(--pro-due,#B3261E)">سهم شرکا کامل نیست (جمع باید ۱۰۰ باشد). درصدها را در «شرکا» وارد کنید تا مالیات حساب شود.</div>'}
     <div class="small">استفاده از معافیت مشروط به ارسال به‌موقع اظهارنامه است. با دو شریک یا بیشتر، محاسبه مشارکتی است؛ زن و شوهرِ شریک یک نفر حساب می‌شوند و این حالت را برنامه در نظر نمی‌گیرد.</div></div>
   <div class="card" style="margin-top:10px"><div class="card-title"><span>بیمه و مالیات حقوق (یک کارگر، ماهانه)</span></div>
     ${inp('taxWage','حقوق و مزایای مشمول (تومان)',taxWage||'')}
     ${row('سهم کارگر '+stFa(c.insW)+'٪',fmt(ins.worker))}${row('سهم کارفرما '+stFa(c.insE)+'٪',fmt(ins.employer))}${row('واریز به تأمین اجتماعی',fmt(ins.total))}${row('مالیات حقوق (تقریبی)',fmt(st))}
     <div class="small">مالیات حقوق بدون کسورات و معافیت‌های خاص حساب شده است.</div></div>
-  <details class="card" style="margin-top:10px"><summary>نرخ‌ها (با تغییر قانون ویرایش کنید)</summary>${[['year','سال'],['exempt','معافیت سالانه مشاغل'],['s1','سقف پلهٔ ۱۵٪'],['s2','سقف پلهٔ ۲۰٪'],['salExempt','معافیت ماهانهٔ حقوق'],['insW','بیمه سهم کارگر ٪'],['insE','بیمه سهم کارفرما ٪']].map(([k,l])=>`<label class="small" style="display:block;margin-top:6px">${l}<input class="tax-cfg" data-k="${k}" value="${c[k]}"></label>`).join('')}</details>`;
+  <details class="card" style="margin-top:10px"><summary>نرخ‌ها (با تغییر قانون ویرایش کنید)</summary>${[['year','سال'],['exempt','معافیت سالانه مشاغل'],['s1','سقف پلهٔ ۱۵٪'],['s2','سقف پلهٔ ۲۰٪'],['salExempt','معافیت ماهانهٔ حقوق'],['insW','بیمه سهم کارگر ٪'],['insE','بیمه سهم کارفرما ٪']].map(([k,l])=>`<div class="small" style="margin-top:8px">${l}</div><input class="tax-cfg" aria-label="${l}" data-k="${k}" value="${c[k]}" style="width:100%">`).join('')}</details>`;
 }
 EXP_SUBVIEWS.push({key:'tax', label:'مالیات و بیمه'});
 const _rxtTax=renderExpensesTab; renderExpensesTab=function(){ return expView==='tax'?expSubNav()+taxViewHTML():_rxtTax(); };
