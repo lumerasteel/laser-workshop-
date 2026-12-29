@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;sha256-9wH61RRY+MsQakuqiuFOhcG2040GrTOpoAAV0LwA/hI=&#x27; &#x27;sha256-OdmGArC77uLlae4SHqwT6ohMOjpZQWducidvQrG+7Zc=&#x27; &#x27;sha256-WwyqADWsDaiayaiAYJ3JDDTDW9qWRnGLo7pILw39gKM=&#x27; &#x27;sha256-xE2ipjx9MIUTWWQrecjPJMuq9RWq1NgSaH9WEHcnTVE=&#x27; &#x27;sha256-zvGejbxXNl5qo5ESPt704jGZygyn2eMsRolifHm+cjA=&#x27; https://accounts.google.com/gsi/client; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://accounts.google.com/gsi/style; img-src &#x27;self&#x27; data: blob:; font-src &#x27;self&#x27; data:; media-src &#x27;self&#x27; data: blob:; connect-src &#x27;self&#x27; https://accounts.google.com https://www.googleapis.com https://oauth2.googleapis.com; frame-src data: https://accounts.google.com; worker-src &#x27;self&#x27;; manifest-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;sha256-9wH61RRY+MsQakuqiuFOhcG2040GrTOpoAAV0LwA/hI=&#x27; &#x27;sha256-IQbbIacAK6kspRYKANtZ6fnEuRdg/0RD+YShys67DiE=&#x27; &#x27;sha256-OdmGArC77uLlae4SHqwT6ohMOjpZQWducidvQrG+7Zc=&#x27; &#x27;sha256-WwyqADWsDaiayaiAYJ3JDDTDW9qWRnGLo7pILw39gKM=&#x27; &#x27;sha256-xE2ipjx9MIUTWWQrecjPJMuq9RWq1NgSaH9WEHcnTVE=&#x27; https://accounts.google.com/gsi/client; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://accounts.google.com/gsi/style; img-src &#x27;self&#x27; data: blob:; font-src &#x27;self&#x27; data:; media-src &#x27;self&#x27; data: blob:; connect-src &#x27;self&#x27; https://accounts.google.com https://www.googleapis.com https://oauth2.googleapis.com; frame-src data: https://accounts.google.com; worker-src &#x27;self&#x27;; manifest-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
 <meta name="author" content="فرشاد شهرت">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>حساب‌داری لومرا استیل</title>
@@ -13007,6 +13007,8 @@ const _rrtOnly=renderRentalsTab; renderRentalsTab=function(){ const h=_rrtOnly()
   const i=h.indexOf('<div class="card" style="margin-top:16px">'); return i<0?h:h.slice(i); };
 // اولین نمایش (در 69) قبل از تعریف بخش‌های بعدی انجام می‌شود؛ یک بار دیگر رسم شود
 render();
+
+function $(id){ return document.getElementById(id); }
 /* حساب شرکا: سرمایه، برداشت و سهم سود. درصدها می‌توانند بعداً وارد شوند؛ تا جمع ۱۰۰ نشود سودی تقسیم نمی‌شود. */
 let ptPeriod='month';
 const ptList=()=>brandInfo.partners||[];
@@ -13115,6 +13117,77 @@ document.addEventListener('click', e=>{ if(!e.target.closest('#dbRetax')) return
   const r=dbRetax(false); if(r.before===r.after){ alert('چیزی برای اصلاح نیست'); return; }
   if(!confirm('مالیات کسرشدهٔ سال '+taxCfg().year+' با درصد ذخیره‌شدهٔ فعلی ('+stFa(dbCfg().cardTaxPct)+'٪) دوباره حساب شود؟\nاز '+fmt(r.before)+' به '+fmt(r.after)+' تومان')) return;
   dbRetax(true); render(); });
+render();
+/* قیمت سفارش: یک فرم برای ورق، برش، خم، جوش، رنگ و سایر خدمات ← یک عدد. ردیف‌ها همان ردیف‌های فاکتورند. */
+const oqCfg=()=>Object.assign({marginPct:0, vat:false}, brandInfo.orderQuote||{});
+const oqSvc=()=>{ const L=svcList(), pick=(op,n)=>L.find(d=>d.opType===op&&d.rate>0)||{id:'m_'+op, name:n, manual:true};
+  const w=pick('weld','جوشکاری'), p=pick('paint','رنگ'); return [w,p,...L.filter(d=>d.rate>0&&d.id!==w.id&&d.id!==p.id)]; };
+// f: {sheet,laser,bend: bool, materialId,thickness,w,l,count,lengthM,pierces,bendHours,svc:{id:qty},haul,marginPct,vat,mode}
+function orderQuote(f){
+  const lines=[], warn=[], parts=[]; const th=+f.thickness, m=sheetMaterialById(f.materialId), mode=f.mode||'cash';
+  const push=(label,arr)=>{ parts.push({label, lines:arr}); arr.forEach(x=>lines.push(x)); };
+  const mk=(name,qty,price,cost)=>{ const x=blankInvoiceLine(); x.activityType='service'; x.customName=name; x.qty=qty; x.customPrice=String(price); x.customCost=cost?String(cost):''; return x; };
+  if(f.sheet){
+    const r=fullQuoteLines({...f, mode, lengthM:f.laser?f.lengthM:0, bend:f.bend}); if(!r.ok) return r;
+    if(f.laser&&!(+f.lengthM>0)) return {ok:false, err:'طول برش را وارد کنید'};
+    push('ورق، برش، خم و اجرت', r.lines); warn.push(...r.quote.warn);
+  } else {
+    if((f.laser||f.bend)&&!(m&&th>0)) return {ok:false, err:'جنس و ضخامت را وارد کنید'};
+    if(f.laser){ const q=laserQuote({materialId:m.id, thickness:th, lengthM:+f.lengthM, pierces:+f.pierces||0, mode}); if(!q.ok) return q; push('برش لیزر', laserLines(q,{materialId:m.id, thickness:th, lengthM:+f.lengthM, mode})); }
+    if(f.bend){
+      const kg=stRound3((f.w*f.l*th/1e9)*m.density*Math.floor(+f.count||0)); if(!(kg>0)) return {ok:false, err:'برای خم، ابعاد و تعداد را وارد کنید (وزن لازم است)'};
+      const b=bendQuote({materialId:m.id, thickness:th, totalKg:kg, bentKg:kg, mode}); if(!b.ok) return b;
+      const arr=[mk('خم‌کاری ('+stFa(kg)+' کیلو)',1,b.bendRevenue,b.bendCost)], oh=overheadFor(kg,+f.bendHours||0), wage=Math.round(kg*quoteCfg().wageKg);
+      if(wage+oh.total>0) arr.push(mk('اجرت و خدمات کارگاه',1,wage+oh.total,0)); push('خم‌کاری', arr);
+    }
+  }
+  for(const d of oqSvc()){
+    const v=+((f.svc||{})[d.id])||0; if(!(v>0)) continue;
+    if(d.manual) push(d.name, [mk(d.name,1,v,v)]);
+    else { const q=svcQuote({id:d.id, qty:v}); if(!q.ok) return q; push(d.name, svcLines(q)); warn.push(...q.warn); }
+  }
+  if(!f.sheet&&+f.haul>0) push('حمل',[mk('حمل',1,Math.round(+f.haul),+f.haul)]);
+  if(!lines.length) return {ok:false, err:'حداقل یک مورد را انتخاب و پر کنید'};
+  const k=1+Math.max(0,+f.marginPct||0)/100; lines.forEach(x=>x.customPrice=String(Math.round(+x.customPrice*k)));
+  const sum=a=>a.reduce((s,x)=>s+Math.round((+x.qty||0)*(+x.customPrice||0)),0);
+  const net=sum(lines), rate=f.vat?(parseFloat(toLatinDigits(String(brandInfo.vatRate||'10')))||0):0, vat=Math.round(net*rate/100);
+  return {ok:true, lines, parts:parts.map(p=>({label:p.label, total:sum(p.lines)})), net, vat, total:net+vat, warn:[...new Set(warn)]};
+}
+const OQ_ON=[['sheet','ورق'],['laser','برش لیزر'],['bend','خم']];
+function orderQuoteHTML(){
+  const c=oqCfg(), inp=(id,ph)=>`<input id="${id}" inputmode="decimal" placeholder="${ph}" aria-label="${ph}" style="width:100%;margin-top:6px">`;
+  const chk=(id,label,on)=>`<label style="display:flex;align-items:center;gap:6px;min-height:40px"><input type="checkbox" id="${id}" ${on?'checked':''} style="width:20px;height:20px;margin:0">${label}</label>`;
+  return `<div class="card" id="oqBox"><div class="card-title"><span>قیمت سفارش</span></div>
+    <div class="row-flex" style="gap:14px;flex-wrap:wrap">${OQ_ON.map(([k,l])=>chk('oq_'+k,l)).join('')}</div>
+    <div id="oqMetal" style="display:none"><select id="oqMat" aria-label="جنس" style="width:100%">${sheetMaterials.filter(m=>!isProfile(m)).map(m=>`<option value="${m.id}">${escapeAttr(m.name)}</option>`).join('')}</select>${inp('oqTh','ضخامت (mm)')}
+      <div id="oqDim">${inp('oqW','عرض (mm)')}${inp('oqL','طول (mm)')}${inp('oqCount','تعداد ورق')}</div></div>
+    <div id="oqCut" style="display:none">${inp('oqLen','طول برش (متر)')}${inp('oqPierce','تعداد سوراخ (اختیاری)')}</div>
+    <div id="oqBendBox" style="display:none">${inp('oqBendH','ساعت خم (اختیاری)')}</div>
+    ${oqSvc().map(d=>{ const ph=d.manual?d.name+' — هزینه (تومان)':d.name+' — مقدار ('+SVC_METHODS[d.method].unit+')'; return `<input class="oqSv" data-id="${d.id}" inputmode="decimal" placeholder="${escapeAttr(ph)}" aria-label="${escapeAttr(ph)}" style="width:100%;margin-top:6px">`; }).join('')}
+    ${inp('oqHaul','حمل (تومان، اختیاری)')}
+    <div class="small" style="margin-top:8px">سود اضافه روی قیمت‌ها (٪)</div><input id="oqMargin" inputmode="decimal" aria-label="درصد سود اضافه" value="${c.marginPct||''}" style="width:100%">
+    <div class="row-flex" style="gap:14px;flex-wrap:wrap">${chk('oqCheque','قیمت چکی')}${chk('oqVat','ارزش افزوده',c.vat)}</div>
+    <div id="oqOut" role="status" style="margin-top:8px"></div>
+    <button type="button" id="oqAdd" class="btn btn-black" style="width:100%;margin-top:8px">ساخت فاکتور از این قیمت</button></div>`;
+}
+function oqRead(){
+  const v=id=>svNum($(id).value), on=id=>$(id).checked, svc={}; document.querySelectorAll('.oqSv').forEach(e=>svc[e.dataset.id]=svNum(e.value));
+  return {sheet:on('oq_sheet'), laser:on('oq_laser'), bend:on('oq_bend'), materialId:$('oqMat').value, thickness:v('oqTh'), w:v('oqW'), l:v('oqL'), count:v('oqCount'), lengthM:v('oqLen'), pierces:v('oqPierce'), bendHours:v('oqBendH'), haul:v('oqHaul'), marginPct:v('oqMargin'), vat:on('oqVat'), mode:on('oqCheque')?'cheque':'cash', svc};
+}
+function oqUpdate(){
+  const f=oqRead(), show=(id,x)=>$(id).style.display=x?'':'none';
+  show('oqMetal',f.sheet||f.laser||f.bend); show('oqDim',f.sheet||f.bend); show('oqCut',f.laser); show('oqBendBox',f.bend);
+  const any=f.sheet||f.laser||f.bend||f.haul>0||Object.values(f.svc).some(x=>x>0), q=any?orderQuote(f):null;
+  $('oqOut').innerHTML=!q?'':!q.ok?`<span style="color:var(--pro-due,#B3261E)">${escapeAttr(q.err)}</span>`:
+    q.parts.map(p=>`<div class="row-flex" style="justify-content:space-between"><span>${escapeAttr(p.label)}</span><span>${fmt(p.total)}</span></div>`).join('')+(q.vat?`<div class="row-flex" style="justify-content:space-between"><span>ارزش افزوده</span><span>${fmt(q.vat)}</span></div>`:'')+
+    `<div style="font-size:22px;font-weight:800;margin-top:6px">قیمت نهایی: ${fmt(q.total)} تومان</div>`+q.warn.map(w=>`<div class="small" style="color:var(--pro-due,#B3261E)">⚠ ${escapeAttr(w)}</div>`).join('');
+}
+const _rqtOq=renderQuoteTab; renderQuoteTab=function(){ return orderQuoteHTML()+`<details class="oq-more" style="margin-top:12px"><summary class="small">قیمت‌گیری جداگانه و تعریف نرخ‌ها (جوش، رنگ…)</summary>${_rqtOq()}</details>`; };
+['input','change'].forEach(ev=>document.addEventListener(ev,e=>{ if(!e.target.closest||!e.target.closest('#oqBox')) return;
+  if(ev==='change'&&(e.target.id==='oqMargin'||e.target.id==='oqVat')){ brandInfo.orderQuote={marginPct:svNum($('oqMargin').value), vat:$('oqVat').checked}; saveJSON(STORE_KEYS.brandInfo,brandInfo); }
+  oqUpdate(); }));
+document.addEventListener('click',e=>{ if(!e.target.closest('#oqAdd')) return; const f=oqRead(), q=orderQuote(f); if(!q.ok){ alert(q.err); return; }
+  q.lines.forEach(x=>invDraft.lines.push(x)); if(f.vat){ invDraft.vatEnabled=true; invDraft.vatRate=brandInfo.vatRate||'10'; } tab='invoice'; render(); alert('ردیف‌ها به فاکتور اضافه شد'); });
 render();
 </script>
 <script id="vaultLayer">
