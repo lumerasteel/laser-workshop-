@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;sha256-22J67I+blWuirON4MjUNOBTQqXiSxPdSkI8Pgy+iBnE=&#x27; &#x27;sha256-9wH61RRY+MsQakuqiuFOhcG2040GrTOpoAAV0LwA/hI=&#x27; &#x27;sha256-OdmGArC77uLlae4SHqwT6ohMOjpZQWducidvQrG+7Zc=&#x27; &#x27;sha256-WwyqADWsDaiayaiAYJ3JDDTDW9qWRnGLo7pILw39gKM=&#x27; &#x27;sha256-xE2ipjx9MIUTWWQrecjPJMuq9RWq1NgSaH9WEHcnTVE=&#x27; https://accounts.google.com/gsi/client; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://accounts.google.com/gsi/style; img-src &#x27;self&#x27; data: blob:; font-src &#x27;self&#x27; data:; media-src &#x27;self&#x27; data: blob:; connect-src &#x27;self&#x27; https://accounts.google.com https://www.googleapis.com https://oauth2.googleapis.com; frame-src data: https://accounts.google.com; worker-src &#x27;self&#x27;; manifest-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;sha256-9wH61RRY+MsQakuqiuFOhcG2040GrTOpoAAV0LwA/hI=&#x27; &#x27;sha256-OdmGArC77uLlae4SHqwT6ohMOjpZQWducidvQrG+7Zc=&#x27; &#x27;sha256-WwyqADWsDaiayaiAYJ3JDDTDW9qWRnGLo7pILw39gKM=&#x27; &#x27;sha256-xE2ipjx9MIUTWWQrecjPJMuq9RWq1NgSaH9WEHcnTVE=&#x27; &#x27;sha256-zvGejbxXNl5qo5ESPt704jGZygyn2eMsRolifHm+cjA=&#x27; https://accounts.google.com/gsi/client; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://accounts.google.com/gsi/style; img-src &#x27;self&#x27; data: blob:; font-src &#x27;self&#x27; data:; media-src &#x27;self&#x27; data: blob:; connect-src &#x27;self&#x27; https://accounts.google.com https://www.googleapis.com https://oauth2.googleapis.com; frame-src data: https://accounts.google.com; worker-src &#x27;self&#x27;; manifest-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
 <meta name="author" content="فرشاد شهرت">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>حساب‌داری لومرا استیل</title>
@@ -1662,7 +1662,7 @@ let bookingResources = loadJSON(STORE_KEYS.bookingResources, [{id:'res-studio', 
 /* ===== کارکنان، تجهیزات و تعرفه ===== */
 const STAFF_ROLES = ['اپراتور لیزر','اپراتور پرس برک','جوشکار','نقاش','راننده','طراح','فروش و پذیرش','سایر'];
 const STAFF_PAY = { fixed:'مبلغ ثابت هر پروژه', hour:'ساعتی', shot:'هر قطعه', session:'هر شیفت کاری', percent:'درصد از فاکتور' };
-const EQUIP_STATUS = { ready:'آماده', repair:'در تعمیر', lent:'اجاره / قرض داده شده', out:'خارج از سرویس' };
+const EQUIP_STATUS = { ready:'آماده', repair:'در تعمیر', lent:'امانت داده شده', out:'خارج از سرویس' };
 const TARIFF_UNITS = { hour:'ساعت', shot:'متر برش', frame:'خم', minute:'دقیقه', session:'سفارش', piece:'عدد' };
 function blankStaff(){ return { id:'st-'+Date.now().toString()+Math.random().toString(36).slice(2,6), name:'', phone:'', emergencyPhone:'', accountNumber:'', nationalId:'', startDate:todayStr(), roles:[], type:'project', payType:'fixed', rate:'', salary:'', payDay:'', active:true, note:'' }; }
 let staffRoles = (()=>{ const r = loadJSON(STORE_KEYS.roles, null); return Array.isArray(r) && r.length ? r : STAFF_ROLES.slice(); })();
@@ -5062,7 +5062,7 @@ function renderRentalsTab(){
     ${list.length===0 ? '<p class="empty">اجاره‌ای در این بخش نیست</p>' : list.map(renderRentalCard).join('')}
     <div class="card" style="margin-top:16px">
       <div class="card-title"><span>تأمین‌کنندگان و پیمانکاران</span><span class="card-sub">${toPersianDigits(suppliers.length)} نفر</span></div>
-      <div class="card-sub" style="margin:4px 0 10px">اطلاعات تماس، آدرس، اجاره‌ها و مانده‌حساب در یک بخش</div>
+      <div class="card-sub" style="margin:4px 0 10px">اطلاعات تماس، آدرس و مانده‌حساب در یک بخش</div>
       ${suppliers.length ? suppliers.slice(0,4).map(s=>{const b=supplierBalance(s.id);return `<button class="btn btn-outline rt-vendor-row" data-id="${s.id}" style="width:100%;display:flex;justify-content:space-between;align-items:center;margin-top:6px;text-align:right"><span>${escapeAttr(s.name)}${s.address?`<small style="display:block;opacity:.7;font-weight:400;margin-top:3px">${escapeAttr(s.address)}</small>`:''}</span><span style="white-space:nowrap;font-size:12px;color:${b.debt?'var(--red)':'var(--c-steel)'}">${b.debt?fmt(b.debt)+' ت بدهی':'تسویه'}</span></button>`}).join('') : '<p class="empty">هنوز تأمین‌کننده یا پیمانکاری ثبت نشده</p>'}
       <div class="row-flex" style="gap:8px;margin-top:10px"><button id="rtVendors" class="btn btn-outline" style="flex:1;font-size:12.5px">مشاهده همه و حساب‌ها</button><button id="rtNewVendor" class="btn btn-black" style="flex:1;font-size:12.5px">+ افزودن همکار</button></div>
     </div>`;
@@ -13095,6 +13095,26 @@ document.addEventListener('change', e=>{ const t=e.target;
   else if(t.classList&&t.classList.contains('tax-cfg')){ const k=t.dataset.k, v=k==='year'?t.value.trim():taxNum(t.value); if(!v) return; brandInfo.taxCfg={...(brandInfo.taxCfg||{}),[k]:v}; saveJSON(STORE_KEYS.brandInfo,brandInfo); }
   else return;
   render(); });
+render();
+/* مرتب‌سازی منوی مالی + اصلاح مالیات کارت‌خوانِ ردیف‌های قبلی */
+const _esnTidy=expSubNav; expSubNav=function(){ return _esnTidy().replace('class="pills"','class="pills exp-nav"'); };
+(function(){ const st=document.createElement('style'); st.textContent='html body #app #tabContent .pills.exp-nav{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}html body #app #tabContent .exp-nav .pill{width:100%;margin:0}'; document.head.appendChild(st); })();
+// فقط مالیاتِ سال جاریِ مالیاتی؛ کارمزد دست نمی‌خورد
+function dbRetax(apply){
+  const pct=dbCfg().cardTaxPct, year=toLatinDigits(taxCfg().year), inYear=d=>toLatinDigits(jalaliStr(d)).slice(0,4)===year;
+  let before=0, after=0; const ch={daybook:false, inv:false, tr:false};
+  daybook.forEach(x=>{ const recv=x.method!=='card'?0:(x.kind==='sale'?x.paid:(x.kind==='collect'?x.amount:0)); if(!(recv>0)||!inYear(x.date)) return;
+    const t=Math.round(recv*pct/100); before+=x.tax||0; after+=t; if(apply&&t!==(x.tax||0)){ x.tax=t; x.taxPct=pct; ch.daybook=true; } });
+  const cut=(p,k)=>{ if(!p.cardCut||p.method!=='card'||!inYear(p.date)) return; const t=Math.round(p.cardCut.amt*pct/100); before+=p.cardCut.tax||0; after+=t; if(apply&&t!==p.cardCut.tax){ p.cardCut.tax=t; ch[k]=true; } };
+  invoices.forEach(i=>(i.payments||[]).forEach(p=>cut(p,'inv'))); transactions.forEach(p=>cut(p,'tr'));
+  if(ch.daybook) saveJSON(STORE_KEYS.daybook,daybook); if(ch.inv) saveJSON(STORE_KEYS.invoices,invoices); if(ch.tr) saveJSON(STORE_KEYS.transactions,transactions);
+  return {before, after};
+}
+const _rdvTidy=renderDaybookView; renderDaybookView=function(){ return _rdvTidy()+'<button type="button" id="dbRetax" class="btn btn-outline" style="width:100%;margin-top:10px">اصلاح مالیات کارت‌خوانِ ردیف‌های قبلی</button>'; };
+document.addEventListener('click', e=>{ if(!e.target.closest('#dbRetax')) return;
+  const r=dbRetax(false); if(r.before===r.after){ alert('چیزی برای اصلاح نیست'); return; }
+  if(!confirm('مالیات کسرشدهٔ سال '+taxCfg().year+' با درصد ذخیره‌شدهٔ فعلی ('+stFa(dbCfg().cardTaxPct)+'٪) دوباره حساب شود؟\nاز '+fmt(r.before)+' به '+fmt(r.after)+' تومان')) return;
+  dbRetax(true); render(); });
 render();
 </script>
 <script id="vaultLayer">
