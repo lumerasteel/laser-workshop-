@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;sha256-9wH61RRY+MsQakuqiuFOhcG2040GrTOpoAAV0LwA/hI=&#x27; &#x27;sha256-IQbbIacAK6kspRYKANtZ6fnEuRdg/0RD+YShys67DiE=&#x27; &#x27;sha256-OdmGArC77uLlae4SHqwT6ohMOjpZQWducidvQrG+7Zc=&#x27; &#x27;sha256-WwyqADWsDaiayaiAYJ3JDDTDW9qWRnGLo7pILw39gKM=&#x27; &#x27;sha256-xE2ipjx9MIUTWWQrecjPJMuq9RWq1NgSaH9WEHcnTVE=&#x27; https://accounts.google.com/gsi/client; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://accounts.google.com/gsi/style; img-src &#x27;self&#x27; data: blob:; font-src &#x27;self&#x27; data:; media-src &#x27;self&#x27; data: blob:; connect-src &#x27;self&#x27; https://accounts.google.com https://www.googleapis.com https://oauth2.googleapis.com; frame-src data: https://accounts.google.com; worker-src &#x27;self&#x27;; manifest-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;sha256-9wH61RRY+MsQakuqiuFOhcG2040GrTOpoAAV0LwA/hI=&#x27; &#x27;sha256-OdmGArC77uLlae4SHqwT6ohMOjpZQWducidvQrG+7Zc=&#x27; &#x27;sha256-WwyqADWsDaiayaiAYJ3JDDTDW9qWRnGLo7pILw39gKM=&#x27; &#x27;sha256-fr+Rnn3mxAnlJlyzB/HpKApyBUmxPSfIVeuHMhqpip0=&#x27; &#x27;sha256-xE2ipjx9MIUTWWQrecjPJMuq9RWq1NgSaH9WEHcnTVE=&#x27; https://accounts.google.com/gsi/client; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://accounts.google.com/gsi/style; img-src &#x27;self&#x27; data: blob:; font-src &#x27;self&#x27; data:; media-src &#x27;self&#x27; data: blob:; connect-src &#x27;self&#x27; https://accounts.google.com https://www.googleapis.com https://oauth2.googleapis.com; frame-src data: https://accounts.google.com; worker-src &#x27;self&#x27;; manifest-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
 <meta name="author" content="فرشاد شهرت">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>حساب‌داری لومرا استیل</title>
@@ -3070,33 +3070,6 @@ function invoiceSummaryRows(t, prevBalFinal, customerId, excludeId){
     : `<div class="r-row bold"><span>مانده (بستانکار مشتری)</span><span>${fmt(-finalRem)} تومان</span></div>`;
   return html;
 }
-function renderInvoiceLineRow(line, idx){
-  const options = `<option value="">— خدمت دلخواه —</option>` + products.map(p=>`<option value="${p.id}" ${p.id===line.productId?'selected':''}>${escapeAttr(p.name)}</option>`).join('');
-  const unit = invLineUnitPrice(line);
-  const qty = parseFloat(line.qty)||0;
-  const basePrice = invLineBasePrice(line);
-  return `<div class="card" style="margin-bottom:6px" data-line="${idx}">
-    <div class="inv-line">
-      <select class="invline-product" data-idx="${idx}">${options}</select>
-      <input inputmode="decimal" class="invline-qty qty" data-idx="${idx}" value="${escapeAttr(line.qty)}" placeholder="تعداد">
-      <button class="btn-icon invline-remove" data-idx="${idx}">×</button>
-    </div>
-    ${!line.productId ? `
-    <div class="row-flex">
-      <input class="invline-customname lt" data-idx="${idx}" placeholder="نام کالا/خدمت" value="${escapeAttr(line.customName)}">
-      <input inputmode="decimal" class="invline-customprice" data-idx="${idx}" style="width:110px" placeholder="فی/قیمت پایه (تومان)" value="${escapeAttr(line.customPrice)}">
-    </div>
-    <div class="row-flex">
-      <input inputmode="decimal" class="invline-customcost" data-idx="${idx}" placeholder="قیمت تمام‌شده این ردیف (اختیاری)" value="${escapeAttr(line.customCost)}">
-    </div>
-    ` : ''}
-    <div class="row-flex">
-      <input inputmode="decimal" class="invline-linediscount" data-idx="${idx}" placeholder="تخفیف این ردیف (اختیاری)${basePrice>0?' — فی: '+fmt(basePrice)+' تومان':''}" value="${escapeAttr(line.lineDiscount)}">
-    </div>
-    <div class="card-sub line-total-${idx}" style="margin-top:4px">جمع ردیف: ${fmt(unit*qty)} تومان</div>
-  </div>`;
-}
-
 /* ===== برنامه‌های کاری (تقویم رزرو و تداخل‌یابی) ===== */
 const BOOKING_STATUS = { tentative:'رزرو اولیه', deposit:'بیعانه پرداخت شد', confirmed:'قطعی', done:'انجام شد', cancelled:'کنسل شد' };
 const BOOKING_STATUS_COLORS = { tentative:'#777777', deposit:'#666666', confirmed:'#444444', done:'#000000', cancelled:'#CC3333' };
@@ -9513,41 +9486,6 @@ function homeBind(){
 
 /* ===== قرارداد مرحله‌ای، کارت خدمات، امضای تمام‌صفحه ===== */
 let ctOpenStep=0;
-function ctGroupSteps(){
-  const root=document.getElementById('tabContent'), c=ctDraft; if(!root||!c||document.getElementById('ctSteps')) return;
-  const map=[['فاکتور مرتبط',0],['مشخصات مشتری',0],['پروژه',1],['خدمات و قیمت',2],['برنامه پرداخت',3],['کنترل مالی',3],['مقادیر قالب',4],['توضیحات',4],['امضای',4],['یادداشت',4]];
-  const steps=[[],[],[],[],[]]; let cur=-1;
-  [...root.children].forEach(k=>{ if(k.matches('h2.sec')){ const t=k.textContent.trim(), m=map.find(x=>t.startsWith(x[0])); if(m) cur=m[1]; } if(k.id==='ctSave') cur=4; if(cur>=0) steps[cur].push(k); });
-  if(!steps[0].length) return;
-  const names=['مشتری','اجرا','خدمات و مبلغ','پرداخت و کنترل مالی','توافق و امضا'], col=['#3A6EA5','#9B7ED9','#E6A11E','#1A7A3A','#E61E32'];
-  const wrap=document.createElement('div'); wrap.id='ctSteps';
-  const first=steps.flat()[0]; root.insertBefore(wrap,first);
-  wrap.innerHTML='<div class="ct-progress">'+col.map(x=>`<i style="--sc:${x}"></i>`).join('')+'</div>';
-  const els=steps.map((nodes,i)=>{
-    const d=document.createElement('div'); d.className='ct-step'; d.style.setProperty('--sc',col[i]);
-    d.innerHTML=`<button type="button" class="ct-sh"><span class="ct-badge"><span>${toPersianDigits(i+1)}</span></span><span class="ct-st"><b>${names[i]}</b><small></small></span><span class="ct-chev">‹</span></button><div class="ct-body"></div>`;
-    const body=d.querySelector('.ct-body'); nodes.forEach(n=>body.appendChild(n));
-    if(i<4){ const nb=document.createElement('button'); nb.type='button'; nb.className='btn ct-next'; nb.textContent='مرحله بعد ←'; nb.onclick=()=>{ ctOpenStep=i+1; upd(true); }; body.appendChild(nb); }
-    d.querySelector('.ct-sh').onclick=()=>{ ctOpenStep=ctOpenStep===i?-1:i; upd(ctOpenStep===i); };
-    wrap.appendChild(d); return d; });
-  function upd(scroll){
-    const t=contractTotals(c), sum=(c.plan||[]).reduce((a,r)=>a+(parseFloat(r.percent)||0),0);
-    const done=[!!(c.customerName||'').trim(), !!((c.title||'').trim()||c.eventDate), t.grand>0, (c.plan||[]).length>0&&Math.abs(sum-100)<.001, !!(c.signatureAtelier&&c.signatureClient)];
-    const sub=[c.customerName||'نام مشتری وارد نشده', c.eventDate?jalaliStr(c.eventDate)+(c.start?' · '+toPersianDigits(c.start):''):(c.title||'تاریخ و محل اجرا'), t.grand>0?fmt(t.grand)+' تومان':'هنوز خدمتی ثبت نشده', (c.plan||[]).length?toPersianDigits((c.plan||[]).length)+' مرحله'+(Math.abs(sum-100)<.001?'':' — جمع ٪ ناقص'):'برنامه پرداخت تعریف نشده', (c.signatureAtelier?1:0)+(c.signatureClient?1:0)+' از ۲ امضا'].map((x,i)=>i===4?toPersianDigits(x):x);
-    els.forEach((d,i)=>{ d.classList.toggle('open',ctOpenStep===i); d.classList.toggle('done',done[i]); d.querySelector('small').textContent=sub[i]; });
-    wrap.querySelectorAll('.ct-progress i').forEach((p,i)=>{ p.className=done[i]?'done':(ctOpenStep===i?'cur':''); });
-    if(scroll && ctOpenStep>=0) els[ctOpenStep].scrollIntoView({behavior:'smooth',block:'start'});
-  }
-  const sel=document.getElementById('ctAddProduct'), lines=document.getElementById('ctLines');
-  if(sel&&lines){
-    const cards=[...products.map(p=>({v:p.id,t:p.name,p:Math.round(productSalePrice(p.name)||0)})),...tariff.map(x=>({v:'tf:'+x.id,t:tariffLabel(x),p:ctNum(x.price)}))];
-    if(false){ const r=document.createElement('div'); r.innerHTML='<div class="small" style="margin-bottom:6px">افزودن سریع (لمس کنید)</div><div class="ct-svc-row">'+cards.map((x,i)=>`<button type="button" class="ct-svc" data-i="${i}"><b>${escapeAttr(x.t)}</b><small>${x.p?fmt(x.p)+' ت':'بدون قیمت'}</small></button>`).join('')+'</div>';
-      lines.parentNode.insertBefore(r,lines);
-      r.querySelectorAll('.ct-svc').forEach(b=>b.onclick=()=>{ const v=cards[+b.dataset.i].v, ex=v.startsWith('tf:')?null:c.lines.find(l=>l.productId===v);
-        if(ex){ ex.qty=String((parseQty(ex.qty)||0)+1); render(); } else { sel.value=v; sel.dispatchEvent(new Event('change')); } }); }
-  }
-  upd(false);
-}
 function openSigPad(c,k){
   document.getElementById('sigPadOv')?.remove();
   const ov=document.createElement('div'); ov.id='sigPadOv';
@@ -10131,39 +10069,6 @@ let _flQ=false; new MutationObserver(()=>{ if(_flQ) return; _flQ=true; requestAn
 /* ===== فاکتور مرحله‌ای ===== */
 let invOpenStep=0;
 invCollapseSections=function(){};
-function invGroupSteps(){
-  const root=document.getElementById('tabContent'); if(!root||document.getElementById('invSteps')) return;
-  const map=[['اقلام فاکتور',1],['مانده/بدهی',1],['تخفیف',1],['محتویات مجموعه',1],['مالیات',2],['برنامه پرداخت',2],['واریزی',2],['برنامه کاری و قرارداد',4],['تحویل قطعات',-1],['هزینه‌های اجرا',3]];
-  const steps=[[],[],[],[],[]]; let cur=0, stop=false, outside=[]; const ex={res:[],notes:[],save:[]};
-  [...root.children].forEach(k=>{
-    if(k.id==='invBackBtn'||k.id==='subnav'||k.classList.contains('mode-toggle')&&k.querySelector('.subnav-btn')) return;
-    if(stop){ outside.push(k); return; }
-    if(k.matches('h2.sec')){ const t=k.textContent.trim(), m=map.find(x=>t.startsWith(x[0])); if(m) cur=m[1]; if(cur<0){ k.remove(); return; } steps[cur].push(k); return; }
-    if(k.classList.contains('results')){ ex.res.push(k); return; } if(k.id==='invNotes'||k.id==='invBankPickWrap'){ ex.notes.push(k); return; }
-    if(k.querySelector&&k.querySelector('#invProjectStatus')){ steps[3].push(k); return; }
-    if(k.querySelector&&k.querySelector('#invSaveDraftBtn')){ ex.save.push(k); stop=true; return; }
-    if(cur<0){ k.remove(); return; } steps[cur].push(k); });
-  steps[4]=[...ex.res,...steps[4],...ex.notes,...ex.save]; if(!steps[0].length) return;
-  const names=['مشتری و سند','اقلام و تخفیف','مالیات و پرداخت','پروژه و اجرا','بازبینی و ثبت'], col=['#3A6EA5','#E6A11E','#1A7A3A','#9B7ED9','#E61E32'];
-  const wrap=document.createElement('div'); wrap.id='invSteps'; root.insertBefore(wrap,steps.flat()[0]);
-  wrap.innerHTML='<div class="ct-progress">'+col.map(x=>`<i style="--sc:${x}"></i>`).join('')+'</div>';
-  const els=steps.map((nodes,i)=>{
-    const d=document.createElement('div'); d.className='ct-step'; d.style.setProperty('--sc',col[i]);
-    d.innerHTML=`<button type="button" class="ct-sh"><span class="ct-badge"><span>${toPersianDigits(i+1)}</span></span><span class="ct-st"><b>${names[i]}</b><small></small></span><span class="ct-chev">‹</span></button><div class="ct-body"></div>`;
-    const body=d.querySelector('.ct-body'); nodes.forEach(n=>body.appendChild(n));
-    if(i<4){ const nb=document.createElement('button'); nb.type='button'; nb.className='btn ct-next'; nb.textContent='مرحله بعد ←'; nb.onclick=()=>{ invOpenStep=i+1; upd(true); }; body.appendChild(nb); }
-    d.querySelector('.ct-sh').onclick=()=>{ invOpenStep=invOpenStep===i?-1:i; upd(invOpenStep===i); };
-    wrap.appendChild(d); return d; });
-  function upd(scroll){
-    const t=computeInvoiceTotals(invDraft), n=invDraft.lines.filter(l=>invLineName(l)&&invLineUnitPrice(l)>0).length, P=toPersianDigits;
-    const done=[!!(invDraft.customerName||'').trim(), n>0, t.grandTotal>0&&(t.paid>0||(invDraft.paymentPlan||[]).length>0), !!(invDraft.editorId||(invDraft.jobCosts||[]).length), false];
-    const sub=[invDraft.customerName||'نام مشتری وارد نشده', n?P(n)+' ردیف · '+fmt(t.grandTotal)+' ت':'هنوز ردیف قیمت‌داری نیست', 'پرداخت‌شده '+fmt(t.paid)+' · مانده '+fmt(t.balance)+' ت', PROJECT_STATUS_LABELS[invDraft.projectStatus]||'', 'خلاصه، قرارداد و ثبت'];
-    els.forEach((d,i)=>{ d.classList.toggle('open',invOpenStep===i); d.classList.toggle('done',done[i]); d.querySelector('small').textContent=sub[i]; });
-    wrap.querySelectorAll('.ct-progress i').forEach((p,i)=>{ p.className=done[i]?'done':(invOpenStep===i?'cur':''); });
-    if(scroll&&invOpenStep>=0) els[invOpenStep].scrollIntoView({behavior:'smooth',block:'start'}); }
-  upd(false);
-}
-
 /* ===== تحویل قطعات در پرونده مشتری ===== */
 function dlSection(c){
   const list=invoices.filter(i=>i.customerId===c.id&&i.status!=='cancelled').sort((a,b)=>(b.number||0)-(a.number||0));
@@ -10968,7 +10873,6 @@ document.addEventListener('click', e=>{
 });
 /* ===== فاز ۳: نرخ خدمات و قیمت‌گیری — برش لیزر بر اساس «متر طول × ضخامت (میلی‌متر) × نرخ» ===== */
 let serviceRates = loadJSON(STORE_KEYS.serviceRates, []); // [{id,service,materialId,rate,rateCheque,minCharge,pierceFee,setupFee,date,at}] تاریخچه حذف نمی‌شود
-function svcPersist(){ saveJSON(STORE_KEYS.serviceRates, serviceRates); }
 const svNum = v => parseFloat(toLatinDigits(String(v==null?'':v).replace(/[٬,\s]/g,''))) || 0;
 // نرخ معتبر تا تاریخ مشخص: اول نرخ مخصوص همان جنس، بعد نرخ عمومی
 function rateLatest(service, materialId, onDate){
@@ -12671,11 +12575,19 @@ function dbUpdate(id,e){ const i=daybook.findIndex(x=>x.id===id); if(i<0) return
 function dbDelete(id){ daybook=daybook.filter(x=>x.id!==id); dbSave(); }
 // --- اتصال به فاکتور ---
 const dbIsLinked=x=>!!x.invoiceId && invoices.some(i=>i.id===x.invoiceId && (i.status==='final'||i.status==='paid'));
-function dbCandidates(entry){
-  const eN=dbNorm(entry.customer);
-  return invoices.filter(i=>(i.status==='final'||i.status==='paid') && !daybook.some(x=>x!==entry && x.invoiceId===i.id && dbIsLinked(x))).map(i=>{
-    const t=computeInvoiceTotals(i), amt=Math.round(entry.amount);
-    if(!(Math.abs(Math.round(t.grandTotal)-amt)<=1 || Math.abs(Math.round(t.netTotal)-amt)<=1)) return null;
+// نمایهٔ یک‌بارمصرف: فاکتورها بر اساس مبلغ و تعداد ردیف‌های وصل به هر فاکتور (تا برای هر فروش همه‌چیز دوباره پیمایش نشود)
+function dbIndex(){
+  const byAmt=new Map(), used=new Map(), live=new Set();
+  invoices.forEach((i,n)=>{ if(i.status!=='final'&&i.status!=='paid') return; live.add(i.id); const t=computeInvoiceTotals(i), rec={i,n};
+    new Set([Math.round(t.grandTotal),Math.round(t.netTotal)]).forEach(a=>{ if(!byAmt.has(a)) byAmt.set(a,[]); byAmt.get(a).push(rec); }); });
+  daybook.forEach(x=>{ if(live.has(x.invoiceId)) used.set(x.invoiceId,(used.get(x.invoiceId)||0)+1); });
+  return {byAmt, used, live};
+}
+function dbCandidates(entry,ix){
+  ix=ix||dbIndex(); const eN=dbNorm(entry.customer), amt=Math.round(entry.amount), near=new Map();
+  [amt-1,amt,amt+1].forEach(a=>(ix.byAmt.get(a)||[]).forEach(r=>near.set(r.n,r.i)));
+  return [...near.entries()].sort((a,b)=>a[0]-b[0]).map(([,i])=>{
+    if((ix.used.get(i.id)||0)-(entry.invoiceId===i.id?1:0)>0) return null;
     const dd=Math.abs(cfDaysBetween(entry.date,i.date||entry.date)); if(dd>3) return null;
     const iN=dbNorm(i.customerName); let cust=0; if(eN&&iN){ if(iN.includes(eN)||eN.includes(iN)) cust=2; else return null; }
     return {inv:i, score:3+(dd===0?3:dd===1?2:1)+cust};
@@ -12683,14 +12595,17 @@ function dbCandidates(entry){
 }
 // اتصال خودکار فقط وقتی قطعی است: مبلغ برابر + (همان روز یا یک روز اختلاف یا مشتری یکسان) و بهترین گزینه یکتا باشد
 function dbAutoLink(){
-  let ch=false;
+  if(!daybook.length) return false;
+  let ch=false; const ix=dbIndex();
   daybook.forEach(x=>{ if(x.kind!=='sale') return;
-    if(x.invoiceId && !dbIsLinked(x)){ x.invoiceId=''; x.linkState=''; ch=true; } // فاکتور حذف/لغو شده
-    if(x.invoiceId) return; const c=dbCandidates(x);
-    if(c.length && c[0].score>=5 && (c.length===1||c[0].score>c[1].score)){ x.invoiceId=c[0].inv.id; x.linkState='auto'; ch=true; } });
+    if(x.invoiceId && !ix.live.has(x.invoiceId)){ x.invoiceId=''; x.linkState=''; ch=true; } // فاکتور حذف/لغو شده
+    if(x.invoiceId) return; const c=dbCandidates(x,ix);
+    if(c.length && c[0].score>=5 && (c.length===1||c[0].score>c[1].score)){ x.invoiceId=c[0].inv.id; x.linkState='auto'; ix.used.set(x.invoiceId,(ix.used.get(x.invoiceId)||0)+1); ch=true; } });
   if(ch) saveJSON(STORE_KEYS.daybook, daybook); return ch;
 }
-function dbSuggestions(){ return daybook.filter(x=>x.kind==='sale'&&!dbIsLinked(x)).map(x=>({entry:x,cands:dbCandidates(x)})).filter(s=>s.cands.length>0); }
+function dbSuggestions(){ const ix=dbIndex(), out=[];
+  for(const x of daybook){ if(x.kind!=='sale'||ix.live.has(x.invoiceId)) continue; const cands=dbCandidates(x,ix); if(cands.length) out.push({entry:x,cands}); if(out.length>=30) break; }
+  return out; }
 function dbLink(entryId,invId){ const x=daybook.find(e=>e.id===entryId); if(!x||!invoices.some(i=>i.id===invId)) return {ok:false, err:'ردیف یا فاکتور پیدا نشد'}; x.invoiceId=invId; x.linkState='manual'; dbSave(); return {ok:true}; }
 function dbUnlink(entryId){ const x=daybook.find(e=>e.id===entryId); if(!x) return {ok:false}; x.invoiceId=''; x.linkState='none'; dbSave(); return {ok:true}; }
 const _sjDb=saveJSON; saveJSON=function(key){ const r=_sjDb.apply(this,arguments); if(key===STORE_KEYS.invoices){ try{ dbAutoLink(); }catch(e){ console.error(e); } } return r; };
@@ -12831,12 +12746,17 @@ function dbDetectStock(note){
 const dbHintComplete=h=>!!(h&&h.materialId&&h.thickness>0&&h.kg>0);
 const dbInvoiceHasSheet=x=>{ if(!dbIsLinked(x)) return false; const inv=invoices.find(i=>i.id===x.invoiceId); return !!inv && stockSheetLines(inv).length>0; };
 const dbCovered=x=>!!(x.stock&&dbIsLinked(x)&&(()=>{ const inv=invoices.find(i=>i.id===x.invoiceId); return inv&&stockSheetLines(inv).some(l=>l.sheet.materialId===x.stock.materialId); })());
-const dbStockWant=x=>x.kind==='sale' && !!x.stock && +x.stock.kg>0 && !dbCovered(x);
+// همهٔ جنس‌های یک فروش (اصلی + بقیه)، به‌جز آن‌هایی که ردیف ورقِ فاکتورِ وصل‌شده کسرشان کرده است
+const dbItems=x=>{ const inv=dbIsLinked(x)?invoices.find(i=>i.id===x.invoiceId):null, cov=inv?new Set(stockSheetLines(inv).map(l=>l.sheet.materialId)):null;
+  return [x.stock,...(x.stockMore||[])].filter(s=>s&&+s.kg>0&&!(cov&&cov.has(s.materialId))); };
+const dbStockWant=x=>x.kind==='sale' && !!x.stock && dbItems(x).length>0;
 function dbStockSync(){
   let ch=false;
-  daybook.forEach(x=>{ const want=dbStockWant(x), sig=JSON.stringify([want, want?[x.stock.materialId,+x.stock.thickness,+x.stock.kg]:0]); if(x.stockSig===sig) return;
+  daybook.forEach(x=>{ const want=dbStockWant(x), items=want?dbItems(x):[], one=s=>[s.materialId,+s.thickness,+s.kg];
+    // امضای فروش تک‌جنسی مثل قبل می‌ماند تا سوابق قدیمی دوباره محاسبه نشوند
+    const sig=JSON.stringify([want, !want?0:(x.stockMore&&x.stockMore.length?items.map(one):one(x.stock))]); if(x.stockSig===sig) return;
     const prefix='db:'+x.id+':'; if(stockReleasePrefix(prefix)) ch=true; delete x.stockCost; delete x.stockShort;
-    if(want){ const plan=fifoPlan(x.stock.materialId, +x.stock.thickness, +x.stock.kg, 'workshop'); stockConsume(plan, prefix+'main'); x.stockCost=plan.cost; x.stockShort=plan.short; }
+    if(want){ x.stockCost=0; x.stockShort=0; items.forEach((s,n)=>{ const plan=fifoPlan(s.materialId, +s.thickness, +s.kg, 'workshop'); stockConsume(plan, prefix+(n?'x'+n:'main')); x.stockCost+=plan.cost; x.stockShort=stRound3(x.stockShort+plan.short); }); }
     x.stockSig=sig; ch=true; });
   const ids=new Set(daybook.map(x=>x.id)); // ردیف حذف‌شده: موجودی برمی‌گردد
   [...new Set(stockMoves.map(m=>String(m.ref||'')).filter(r=>r.startsWith('db:')).map(r=>r.split(':')[1]))].forEach(id=>{ if(!ids.has(id) && stockReleasePrefix('db:'+id+':')) ch=true; });
@@ -12853,13 +12773,13 @@ function dbSetStock(id,o){
   if(!m||isProfile(m)) return {ok:false, err:'جنس ورق را انتخاب کن'}; if(!(th>0)) return {ok:false, err:'ضخامت را وارد کن'}; if(!(kg>0)||kg>1e6) return {ok:false, err:'وزن را درست وارد کن'};
   x.stock={materialId:m.id, thickness:th, kg:Math.round(kg*1000)/1000, source:'manual'}; x.stockSkip=false; dbStockSync(); return {ok:true, short:x.stockShort||0, cost:x.stockCost||0};
 }
-function dbClearStock(id){ const x=daybook.find(e=>e.id===id); if(!x) return {ok:false}; x.stock=null; x.stockSkip=true; dbStockSync(); return {ok:true}; }
+function dbClearStock(id){ const x=daybook.find(e=>e.id===id); if(!x) return {ok:false}; x.stock=null; delete x.stockMore; x.stockSkip=true; dbStockSync(); return {ok:true}; }
 function dbSkipStock(id){ const x=daybook.find(e=>e.id===id); if(!x) return {ok:false}; x.stockSkip=true; saveJSON(STORE_KEYS.daybook, daybook); return {ok:true}; }
 function dbStockPending(){
   return daybook.filter(x=>x.kind==='sale'&&!x.stock&&!x.stockSkip&&!dbInvoiceHasSheet(x)&&(x.tags||[]).includes('ورق')).map(x=>({entry:x, hint:dbDetectStock(x.note)||{materialId:'',thickness:0,kg:x.kg||0}}));
 }
 // --- نگه‌داشتن بقیهٔ توابع دفتر هم‌سو با انبار ---
-const _dbBuildStk=dbBuild; dbBuild=function(e,old){ const r=_dbBuildStk(e,old); if(r.ok&&old&&r.entry.kind==='sale'){ ['stock','stockSkip','stockSig','stockCost','stockShort'].forEach(k=>{ if(old[k]!==undefined) r.entry[k]=old[k]; }); } return r; };
+const _dbBuildStk=dbBuild; dbBuild=function(e,old){ const r=_dbBuildStk(e,old); if(r.ok&&old&&r.entry.kind==='sale'){ ['stock','stockMore','stockSkip','stockSig','stockCost','stockShort'].forEach(k=>{ if(old[k]!==undefined) r.entry[k]=old[k]; }); } return r; };
 const _dbAddStk=dbAdd; dbAdd=function(e){ const r=_dbAddStk(e); if(r.ok){ dbStockAuto(r.entry); dbStockSync(); } return r; };
 const _dbUpdStk=dbUpdate; dbUpdate=function(id,e){ const r=_dbUpdStk(id,e); if(r.ok) dbStockSync(); return r; };
 const _dbDelStk=dbDelete; dbDelete=function(id){ _dbDelStk(id); dbStockSync(); };
@@ -12893,30 +12813,41 @@ try{ dbStockSync(); }catch(e){ console.error(e); }
 function dbProfileLots(id){ return stockLots.filter(l=>l.materialId===id&&(l.owner||'workshop')==='workshop'&&l.kgLeft>0).sort((a,b)=>String(a.buyDate).localeCompare(String(b.buyDate))||(a.createdAt-b.createdAt)); }
 function dbSetProfile(entryId,o){
   const x=daybook.find(e=>e.id===entryId); if(!x||x.kind!=='sale') return {ok:false, err:'ردیف فروش پیدا نشد'};
-  if(x.stock) return {ok:false, err:'این فروش قبلاً از انبار کسر شده؛ اول «برگرداندن به انبار» را بزنید'};
   const m=sheetMaterialById(o.materialId), qty=+o.qty; if(!m||!isProfile(m)) return {ok:false, err:'پروفیل را انتخاب کنید'};
   if(!(qty>0)||qty>1e5) return {ok:false, err:'تعداد یا متر را درست وارد کنید'};
   const lot=dbProfileLots(m.id)[0]; if(!lot) return {ok:false, err:'موجودی این پروفیل صفر است'};
   const unit=o.unit==='m'?'m':'bar', meters=unit==='m'?qty:qty*(+lot.l||0)/1000, kg=Math.round(profileKgPerMExact(m)*meters*1000)/1000;
   if(!(kg>0)) return {ok:false, err:'طول شاخه یا وزن هر متر این پروفیل ثبت نشده'};
-  x.stock={materialId:m.id, thickness:0, kg, qty, unit, source:'manual'}; x.stockSkip=false; dbStockSync();
+  dbAddItem(x,{materialId:m.id, thickness:0, kg, qty, unit});
   return {ok:true, kg, short:x.stockShort||0};
 }
-const _badgePr=dbStockBadge; dbStockBadge=function(x){ const h=_badgePr(x), s=x.stock; if(!h||!s.unit) return h;
-  return h.replace(/از انبار کسر شد:[^<]*?mm/, ()=>{ const m=sheetMaterialById(s.materialId); return `از انبار کسر شد: ${stFa(s.qty)} ${s.unit==='m'?'متر':'شاخه'} ${escapeAttr(m?m.name:'')}`; }); };
+function dbAddItem(x,item){ const it={...item, source:'manual'}; if(x.stock) x.stockMore=[...(x.stockMore||[]),it]; else x.stock=it; x.stockSkip=false; dbStockSync(); }
+function dbSetSheetMore(entryId,materialId,thickness,kg){
+  const x=daybook.find(e=>e.id===entryId); if(!x||x.kind!=='sale') return {ok:false, err:'ردیف فروش پیدا نشد'};
+  if(!(+kg>0)||+kg>1e6) return {ok:false, err:'وزن را درست وارد کنید'};
+  dbAddItem(x,{materialId, thickness:+thickness, kg:stRound3(+kg)}); return {ok:true, short:x.stockShort||0};
+}
+const dbItemText=s=>{ const m=sheetMaterialById(s.materialId), n=escapeAttr(m?m.name:''); return s.unit?`${stFa(s.qty)} ${s.unit==='m'?'متر':'شاخه'} ${n}`:`${stFa(s.kg)} کیلو ${n} ${stFa(+s.thickness)} mm`; };
+const _badgePr=dbStockBadge; dbStockBadge=function(x){ const h=_badgePr(x); if(!h) return h;
+  return h.replace(/از انبار کسر شد:[^<]*?mm/, ()=>'از انبار کسر شد: '+[x.stock,...(x.stockMore||[])].map(dbItemText).join(' + ')); };
+// گزینه‌ها: هر ضخامتِ ورقِ موجود و هر پروفیلِ موجود
+function dbStockOptions(){ const o=new Map();
+  stockLots.forEach(l=>{ if((l.owner||'workshop')!=='workshop'||!(l.kgLeft>0)) return; const m=sheetMaterialById(l.materialId); if(!m) return;
+    o.set(m.id+'|'+(+l.thickness||0), isProfile(m)?m.name:m.name+' — '+stFa(+l.thickness)+' mm (کیلو)'); }); return [...o]; }
 function dbProfileCardHTML(){
-  const mats=sheetMaterials.filter(m=>isProfile(m)&&dbProfileLots(m.id).length);
-  const sales=daybook.filter(x=>x.kind==='sale'&&!x.stock).sort((a,b)=>(b.ts||0)-(a.ts||0)).slice(0,30);
-  if(!mats.length||!sales.length) return '';
-  return `<div class="card" style="margin-top:10px"><div class="card-title"><span>کسر پروفیل از انبار</span></div>
-    <select id="dbPrSale" aria-label="فروش">${sales.map(x=>`<option value="${x.id}">${jalaliStr(x.date)} · ${fmt(x.amount)}${x.customer?' · '+escapeAttr(x.customer):''}</option>`).join('')}</select>
-    <select id="dbPrMat" aria-label="پروفیل" style="margin-top:6px">${mats.map(m=>`<option value="${m.id}">${escapeAttr(m.name)}</option>`).join('')}</select>
-    <div class="row-flex" style="gap:6px;margin-top:6px"><input id="dbPrQty" inputmode="decimal" placeholder="مقدار" style="flex:2"><select id="dbPrUnit" aria-label="واحد" style="flex:1"><option value="bar">شاخه</option><option value="m">متر</option></select></div>
-    <button type="button" id="dbPrGo" class="btn btn-black" style="width:100%;margin-top:6px">کسر از انبار</button></div>`;
+  const opts=dbStockOptions(), sales=daybook.filter(x=>x.kind==='sale').sort((a,b)=>(b.ts||0)-(a.ts||0)).slice(0,30);
+  if(!opts.length||!sales.length) return '';
+  return `<div class="card" style="margin-top:10px"><div class="card-title"><span>کسر جنس از انبار</span></div>
+    <select id="dbPrSale" aria-label="فروش">${sales.map(x=>`<option value="${x.id}">${jalaliStr(x.date)} · ${fmt(x.amount)}${x.customer?' · '+escapeAttr(x.customer):''}${x.stock?' · ✓':''}</option>`).join('')}</select>
+    <select id="dbPrMat" aria-label="جنس" style="margin-top:6px">${opts.map(([k,t])=>`<option value="${k}">${escapeAttr(t)}</option>`).join('')}</select>
+    <div class="row-flex" style="gap:6px;margin-top:6px"><input id="dbPrQty" inputmode="decimal" placeholder="مقدار (ورق: کیلو)" style="flex:2"><select id="dbPrUnit" aria-label="واحد پروفیل" style="flex:1"><option value="bar">شاخه</option><option value="m">متر</option></select></div>
+    <button type="button" id="dbPrGo" class="btn btn-black" style="width:100%;margin-top:6px">کسر از انبار</button><div class="small">برای چند جنس، همان فروش را دوباره انتخاب کنید.</div></div>`;
 }
 const _rdvPr=renderDaybookView; renderDaybookView=function(){ const h=_rdvPr(), mk='<div class="card" style="margin-top:10px">', i=h.indexOf(mk); return i<0?h+dbProfileCardHTML():h.slice(0,i)+dbProfileCardHTML()+h.slice(i); };
+document.addEventListener('change',e=>{ if(e.target.id==='dbPrMat') $('dbPrUnit').style.display=e.target.value.endsWith('|0')?'':'none'; });
 document.addEventListener('click', e=>{ if(!e.target.closest('#dbPrGo')) return;
-  const r=dbSetProfile($('dbPrSale').value,{materialId:$('dbPrMat').value, qty:svNum($('dbPrQty').value), unit:$('dbPrUnit').value});
+  const [mat,th]=$('dbPrMat').value.split('|'), qty=svNum($('dbPrQty').value), id=$('dbPrSale').value;
+  const r=+th>0?dbSetSheetMore(id,mat,th,qty):dbSetProfile(id,{materialId:mat, qty, unit:$('dbPrUnit').value});
   if(!r.ok){ alert(r.err); return; } if(r.short>0) alert('موجودی انبار '+stFa(r.short)+' کیلو کم بود؛ همهٔ موجودی کم شد'); render(); });
 /* تطبیق کارت‌خوان با رسید روزانه + چاپ خلاصهٔ روز */
 // همهٔ کارت‌کشیدن‌های یک روز (دفتر + فاکتور + پرونده)، مستقل از تنظیم درصدها
@@ -12976,8 +12907,9 @@ function dbStampCards(){
 function dbExtCards(){
   const out=[], add=(p,amt)=>{ const k=amt/p.cardCut.amt; out.push({date:p.date, amt, fee:Math.round(p.cardCut.fee*k), tax:Math.round(p.cardCut.tax*k)}); };
   const ok=p=>p.method==='card'&&p.cardCut&&p.cardCut.amt>0;
+  const linked=new Map(); daybook.forEach(x=>{ if(x.kind==='sale'&&x.method==='card'&&x.invoiceId) linked.set(x.invoiceId,(linked.get(x.invoiceId)||0)+x.paid); });
   invoices.forEach(i=>{ if(i.status!=='final'&&i.status!=='paid') return;
-    let covered=daybook.reduce((s,x)=>s+(x.kind==='sale'&&x.method==='card'&&x.invoiceId===i.id?x.paid:0),0);
+    let covered=linked.get(i.id)||0;
     (i.payments||[]).filter(ok).forEach(p=>{ const used=Math.min(covered,p.cardCut.amt); covered-=used; if(p.cardCut.amt>used) add(p,p.cardCut.amt-used); }); });
   transactions.filter(t=>t.type==='credit'&&ok(t)).forEach(t=>add(t,t.cardCut.amt));
   return out;
@@ -13005,8 +12937,6 @@ const _revCard=dbRevenueInRange; dbRevenueInRange=function(from,to){ const r=_re
 // بخش اجارهٔ تجهیزات فقط وقتی دیده می‌شود که از قبل رکورد اجاره داشته باشید؛ کارت تأمین‌کنندگان همیشه هست
 const _rrtOnly=renderRentalsTab; renderRentalsTab=function(){ const h=_rrtOnly(); if(rentals.length||rentalView==='form') return h;
   const i=h.indexOf('<div class="card" style="margin-top:16px">'); return i<0?h:h.slice(i); };
-// اولین نمایش (در 69) قبل از تعریف بخش‌های بعدی انجام می‌شود؛ یک بار دیگر رسم شود
-render();
 
 function $(id){ return document.getElementById(id); }
 /* حساب شرکا: سرمایه، برداشت و سهم سود. درصدها می‌توانند بعداً وارد شوند؛ تا جمع ۱۰۰ نشود سودی تقسیم نمی‌شود. */
@@ -13053,7 +12983,6 @@ document.addEventListener('click', e=>{
   else if(b.classList.contains('pt-add')) r=ptEntry(c.dataset.id, c.querySelector('.pt-type').value, c.querySelector('.pt-amt').value);
   else if(confirm('این ردیف حذف شود؟')) ptSave(ptList().map(p=>p.id===c.dataset.id?{...p,entries:p.entries.filter(x=>x.id!==b.dataset.e)}:p));
   if(!r.ok){ alert(r.err); return; } render(); });
-render();
 /* مالیات و بیمه (شخص حقیقی) — همه «برآورد». نرخ‌ها قابل ویرایش و برای سال ۱۴۰۵ پیش‌فرض‌گذاری شده‌اند. */
 const TAX_DEF={year:'۱۴۰۵', exempt:280000000, s1:400000000, s2:800000000, insW:7, insE:23, salExempt:40000000};
 const taxCfg=()=>Object.assign({},TAX_DEF,brandInfo.taxCfg||{});
@@ -13097,7 +13026,6 @@ document.addEventListener('change', e=>{ const t=e.target;
   else if(t.classList&&t.classList.contains('tax-cfg')){ const k=t.dataset.k, v=k==='year'?t.value.trim():taxNum(t.value); if(!v) return; brandInfo.taxCfg={...(brandInfo.taxCfg||{}),[k]:v}; saveJSON(STORE_KEYS.brandInfo,brandInfo); }
   else return;
   render(); });
-render();
 /* مرتب‌سازی منوی مالی + اصلاح مالیات کارت‌خوانِ ردیف‌های قبلی */
 const _esnTidy=expSubNav; expSubNav=function(){ return _esnTidy().replace('class="pills"','class="pills exp-nav"'); };
 (function(){ const st=document.createElement('style'); st.textContent='html body #app #tabContent .pills.exp-nav{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}html body #app #tabContent .exp-nav .pill{width:100%;margin:0}'; document.head.appendChild(st); })();
@@ -13117,7 +13045,6 @@ document.addEventListener('click', e=>{ if(!e.target.closest('#dbRetax')) return
   const r=dbRetax(false); if(r.before===r.after){ alert('چیزی برای اصلاح نیست'); return; }
   if(!confirm('مالیات کسرشدهٔ سال '+taxCfg().year+' با درصد ذخیره‌شدهٔ فعلی ('+stFa(dbCfg().cardTaxPct)+'٪) دوباره حساب شود؟\nاز '+fmt(r.before)+' به '+fmt(r.after)+' تومان')) return;
   dbRetax(true); render(); });
-render();
 /* قیمت سفارش: یک فرم برای ورق، برش، خم، جوش، رنگ و سایر خدمات ← یک عدد. ردیف‌ها همان ردیف‌های فاکتورند. */
 const oqCfg=()=>Object.assign({marginPct:0, vat:false}, brandInfo.orderQuote||{});
 const oqSvc=()=>{ const L=svcList(), pick=(op,n)=>L.find(d=>d.opType===op&&d.rate>0)||{id:'m_'+op, name:n, manual:true};
@@ -13189,6 +13116,50 @@ const _rqtOq=renderQuoteTab; renderQuoteTab=function(){ return orderQuoteHTML()+
 document.addEventListener('click',e=>{ if(!e.target.closest('#oqAdd')) return; const f=oqRead(), q=orderQuote(f); if(!q.ok){ alert(q.err); return; }
   q.lines.forEach(x=>invDraft.lines.push(x)); if(f.vat){ invDraft.vatEnabled=true; invDraft.vatRate=brandInfo.vatRate||'10'; } tab='invoice'; render(); alert('ردیف‌ها به فاکتور اضافه شد'); });
 render();
+/* فیش حقوق ماهانه برای «کارمند با حقوق ماهانه» در پرسنل. ثبت فیش = ثبت هزینه (بدون دوباره‌شماری مساعده‌های ثبت‌شدهٔ همین ماه). */
+const prMonth=()=>toLatinDigits(jalaliStr(todayStr())).slice(0,7);
+const prSlips=()=>brandInfo.payslips||{};
+const prGet=id=>prSlips()[prMonth()+':'+id]||null;
+function prCalc(s,extra,insured){
+  const gross=Math.round(ctNum(s.salary)+(+extra||0)), ins=insured?taxInsurance(gross):{worker:0,employer:0}, tax=taxSalary(gross), paid=Math.round(staffPaidAmount(s));
+  return {gross, extra:Math.round(+extra||0), worker:ins.worker, employer:ins.employer, tax, paid, net:gross-ins.worker-tax-paid};
+}
+function prRecord(id,extra,insured){
+  const s=staff.find(x=>x.id===id); if(!s) return {ok:false, err:'کارمند پیدا نشد'};
+  if(prGet(id)) return {ok:false, err:'فیش این ماه قبلاً ثبت شده است'};
+  const c=prCalc(s,extra,insured); if(!(c.gross>0)) return {ok:false, err:'حقوق ماهانه را در «پرسنل» وارد کنید'};
+  if(c.net<0) return {ok:false, err:'پرداختیِ ثبت‌شدهٔ این ماه از خالص فیش بیشتر است'};
+  const ids=[], add=(amount,name,more)=>{ if(!(amount>0)) return; const e={id:nid(), categoryId:null, categoryName:name, amount, date:todayStr(), note:'فیش '+prMonth()+' — '+s.name, ...more}; ids.push(e.id); expenses=[...expenses,e]; };
+  add(c.gross-c.paid,'حقوق '+s.name,{staffId:s.id}); add(c.employer,'بیمهٔ سهم کارفرما',{});
+  saveJSON(STORE_KEYS.expenses,expenses);
+  brandInfo.payslips={...prSlips(), [prMonth()+':'+id]:{...c, name:s.name, date:todayStr(), insured:!!insured, ids}}; saveJSON(STORE_KEYS.brandInfo,brandInfo);
+  return {ok:true};
+}
+function prCancel(id){
+  const p=prGet(id); if(!p) return; expenses=expenses.filter(e=>!p.ids.includes(e.id)); saveJSON(STORE_KEYS.expenses,expenses);
+  const all={...prSlips()}; delete all[prMonth()+':'+id]; brandInfo.payslips=all; saveJSON(STORE_KEYS.brandInfo,brandInfo);
+}
+const prRows=c=>[['حقوق و مزایا',c.gross],['بیمه سهم کارگر',c.worker],['مالیات حقوق (تقریبی)',c.tax],['پرداخت‌شدهٔ قبلی این ماه',c.paid],['خالص پرداختی',c.net],['بیمه سهم کارفرما',c.employer]];
+const prTable=c=>prRows(c).map(([k,v])=>`<div class="row-flex" style="justify-content:space-between;gap:8px"><span>${k}</span><b>${fmt(v)}</b></div>`).join('');
+function prViewHTML(){
+  const L=staff.filter(s=>s.type==='monthly');
+  if(!L.length) return '<div class="card">اول کارگر را در «پرسنل» با نوع «کارمند با حقوق ماهانه» ثبت کنید.</div>';
+  return `<div class="small">فیش ${stFa(prMonth())} · برآورد؛ لیست بیمه و مالیات را با حسابدار کنترل کنید.</div>`+L.map(s=>{ const p=prGet(s.id);
+    return `<div class="card pr-card" data-id="${s.id}" style="margin-top:10px"><div class="card-title"><span>${escapeAttr(s.name)}</span></div>${p?prTable(p)+
+      '<div class="row-flex" style="gap:6px;margin-top:8px"><button type="button" class="btn btn-black pr-print" style="flex:1">چاپ فیش</button><button type="button" class="btn btn-outline pr-cancel" style="flex:1">لغو ثبت</button></div>':
+      `<input class="pr-extra" inputmode="numeric" placeholder="اضافه‌کاری و مزایا (تومان)" aria-label="اضافه‌کاری و مزایا" style="width:100%"><label style="display:flex;gap:6px;align-items:center;min-height:40px"><input type="checkbox" class="pr-ins" checked style="width:20px;height:20px;margin:0">بیمه دارد</label><div class="pr-out">${prTable(prCalc(s,0,true))}</div><button type="button" class="btn btn-black pr-save" style="width:100%;margin-top:8px">ثبت فیش و هزینه</button>`}</div>`; }).join('');
+}
+const prRead=c=>[+toLatinDigits(c.querySelector('.pr-extra').value).replace(/[^\d]/g,'')||0, c.querySelector('.pr-ins').checked];
+EXP_SUBVIEWS.push({key:'pay', label:'فیش حقوق'});
+const _rxtPr=renderExpensesTab; renderExpensesTab=function(){ return expView==='pay'?expSubNav()+prViewHTML():_rxtPr(); };
+['input','change'].forEach(ev=>document.addEventListener(ev,e=>{ const c=e.target.closest&&e.target.closest('.pr-card'); if(!c||!c.querySelector('.pr-out')) return;
+  const s=staff.find(x=>x.id===c.dataset.id); c.querySelector('.pr-out').innerHTML=prTable(prCalc(s,...prRead(c))); }));
+document.addEventListener('click',e=>{ const b=e.target.closest('.pr-save,.pr-cancel,.pr-print'); if(!b) return; const c=b.closest('.pr-card'), id=c.dataset.id;
+  if(b.classList.contains('pr-save')){ const r=prRecord(id,...prRead(c)); if(!r.ok){ alert(r.err); return; } }
+  else if(b.classList.contains('pr-cancel')){ if(!confirm('فیش و هزینه‌های آن حذف شود؟')) return; prCancel(id); }
+  else { const p=prGet(id); let el=$('dbPrint'); if(!el){ el=document.createElement('div'); el.id='dbPrint'; document.body.appendChild(el); }
+    el.innerHTML=`<h3>فیش حقوق ${stFa(prMonth())} — ${escapeAttr(p.name)}</h3><table>${prRows(p).map(([k,v])=>`<tr><td>${k}</td><td>${fmt(v)}</td></tr>`).join('')}</table><p>امضای دریافت‌کننده:</p>`; document.body.classList.add('db-printing'); window.print(); return; }
+  render(); });
 </script>
 <script id="vaultLayer">
 /* لایه‌ی قفل و رمزگذاری — قبل از اجرای برنامه اجرا می‌شود.
